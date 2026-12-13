@@ -153,9 +153,9 @@ input:focus,select:focus{border-color:var(--gold)}
 
   function render(me) {
     ME = me; $('login').hidden = true; $('main').hidden = false;
-    try { localStorage.setItem('ratl-staff-name', me.name); localStorage.setItem('ratl-staff-user', me.user); } catch (e) {}
+    try { localStorage.setItem('ratl-staff-name', me.name); localStorage.setItem('ratl-staff-user', me.user); localStorage.setItem('ratl-staff-title', me.title || ''); } catch (e) {}
     $('hi').textContent = 'حيّاك الله يا ' + (me.name || '').split(' ')[0];
-    $('who').textContent = me.name + ' · ' + me.user + (me.role === 'admin' ? ' · مدير الحسابات' : '');
+    $('who').textContent = me.name + (me.title ? ' · ' + me.title : '') + ' · ' + me.user + (me.role === 'admin' ? ' · مدير الحسابات' : '');
     $('must').hidden = !me.mustChange;
     var m = $('mine'); m.replaceChildren();
     Object.keys(PAGES).forEach(function (k) {
@@ -196,13 +196,14 @@ input:focus,select:focus{border-color:var(--gold)}
     var d = el('div', 'u' + (u.active === false ? ' off' : ''));
     function field(label, input) { var w = el('label', 'f'); w.appendChild(el('small', null, label)); w.appendChild(input); return w; }
     var name = el('input'); name.type = 'text'; name.value = u.name || ''; name.placeholder = 'اسم الموظف';
+    var title = el('input'); title.type = 'text'; title.value = u.title || ''; title.placeholder = 'المسمى الوظيفي';
     var user = el('input'); user.type = 'text'; user.value = u.user || ''; user.dir = 'ltr'; user.placeholder = 'username'; user.autocapitalize = 'none';
     var role = el('select'); [['staff', 'موظف'], ['admin', 'مدير']].forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; role.appendChild(op); }); role.value = u.role || 'staff'; role.disabled = self;
     var perms = el('div', 'perms');
     Object.keys(PG).forEach(function (k) { var l = el('label'); var c = el('input'); c.type = 'checkbox'; c.value = k; c.checked = (u.perms || []).indexOf(k) >= 0; l.appendChild(c); l.appendChild(document.createTextNode(PG[k])); perms.appendChild(l); });
     var pw = el('input'); pw.type = 'text'; pw.dir = 'ltr'; pw.placeholder = isNew ? 'كلمة مرور (إلزامي)' : 'جديدة (اختياري)'; pw.autocomplete = 'off';
     var activeL = el('label', 'sw'), active = el('input'); active.type = 'checkbox'; active.checked = u.active !== false; active.disabled = self; activeL.appendChild(active); activeL.appendChild(document.createTextNode('الحساب مفعّل'));
-    d.appendChild(field('الاسم', name)); d.appendChild(field('اسم المستخدم', user));
+    d.appendChild(field('الاسم', name)); d.appendChild(field('المسمى الوظيفي', title)); d.appendChild(field('اسم المستخدم', user));
     var rl = field('النوع', role); rl.appendChild(activeL); d.appendChild(rl);
     var pf = el('div'); pf.appendChild(el('small', null, 'الصلاحيات')); pf.appendChild(perms); d.appendChild(pf);
     d.appendChild(field('كلمة المرور', pw));
@@ -213,7 +214,7 @@ input:focus,select:focus{border-color:var(--gold)}
     save.onclick = function () {
       var p = [].slice.call(perms.querySelectorAll('input:checked')).map(function (c) { return c.value; });
       save.disabled = true;
-      api({ type: 'admin_save', token: tok(), user: { id: isNew ? '' : u.id, user: user.value.trim(), name: name.value.trim(), role: role.value, perms: p, active: active.checked, pw: pw.value } }).then(function (r) {
+      api({ type: 'admin_save', token: tok(), user: { id: isNew ? '' : u.id, user: user.value.trim(), name: name.value.trim(), title: title.value.trim(), role: role.value, perms: p, active: active.checked, pw: pw.value } }).then(function (r) {
         save.disabled = false;
         if (!r.ok) return say($('amsg'), ERR[r.err] || 'ما انحفظ.');
         if (r.token) setTok(r.token);
