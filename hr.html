@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>تقييم الموظفين — بوابة رتّل</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="theme-color" content="#24160D">
+<style>
+@font-face{font-family:TS;font-weight:400;font-display:swap;src:url("fonts/thmanyahsans-Regular.woff2") format("woff2")}
+@font-face{font-family:TS;font-weight:500;font-display:swap;src:url("fonts/thmanyahsans-Medium.woff2") format("woff2")}
+@font-face{font-family:TS;font-weight:700;font-display:swap;src:url("fonts/thmanyahsans-Bold.woff2") format("woff2")}
+@font-face{font-family:TD;font-weight:700;font-display:swap;src:url("fonts/thmanyahserifdisplay-Bold.woff2") format("woff2")}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--night:#24160D;--mud:#3A2416;--mud2:#4A2F1D;--lime:#F6F1E7;--gold:#E8C27A;--goldD:#B98A3E;--ok:#7FD3A6;--bad:#F2A69C;--line:rgba(246,241,231,.14)}
+html,body{margin:0}
+body{min-height:100svh;background:radial-gradient(120% 80% at 50% 0%,#3B2617,var(--night) 65%);color:var(--lime);font-family:TS,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--gold);opacity:.06;-webkit-mask:url(pattern-tile.png) 0 0/140px repeat;mask:url(pattern-tile.png) 0 0/140px repeat}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,32px) 80px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top a.home{color:var(--lime);text-decoration:none;opacity:.8;font-size:14px}
+.top .sp{margin-inline-start:auto}
+.btn{height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(246,241,231,.25);background:transparent;color:var(--lime);font:700 14.5px TS,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.g{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.btn.sm{height:36px;padding:0 14px;font-size:13.5px}
+.btn.del{border-color:rgba(242,166,156,.5);color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:wait}
+h1{font:700 clamp(34px,5vw,54px)/1.15 TD,serif;margin:22px 0 4px}
+.sub{opacity:.75;margin:0}
+.card{position:relative;margin-top:22px;padding:clamp(18px,3vw,28px);border-radius:26px;background:linear-gradient(170deg,var(--mud2),var(--mud));box-shadow:inset 0 0 0 1px rgba(232,194,122,.22)}
+input[type=text],input[type=password],input[type=number],select,textarea{min-height:46px;border-radius:14px;border:1.5px solid rgba(232,194,122,.3);background:rgba(36,22,13,.6);color:var(--lime);font:16px TS,sans-serif;padding:0 14px;outline:none;width:100%}
+textarea{padding:12px 14px;min-height:90px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+/* شريط التحكم */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(36,22,13,.55);box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;max-width:100%}
+.tabs button{height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--lime);font:500 14.5px TS,sans-serif;cursor:pointer;white-space:nowrap;opacity:.8}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--night);opacity:1;font-weight:700}
+.bar select{width:auto;min-height:44px;border-radius:999px}
+.progress{margin-inline-start:auto;font-size:14px;opacity:.85}
+.progress b{color:var(--gold);font:700 20px TD,serif}
+/* بطاقات الموظفين */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.p{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;background:linear-gradient(170deg,var(--mud2),var(--mud));box-shadow:inset 0 0 0 1px rgba(232,194,122,.16);cursor:pointer;transition:box-shadow .2s,transform .2s}
+.p:hover{box-shadow:inset 0 0 0 1.5px var(--gold);transform:translateY(-2px)}
+.p:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ring{--v:0;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--v)*1%),rgba(246,241,231,.1) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--mud)}
+.ring span{position:relative;font:700 15px TS,sans-serif}
+.ring.none span{font-size:12px;opacity:.6}
+.p b{display:block;font-size:16px}
+.p small{display:block;font-size:12.5px;opacity:.65}
+.p .st{font-size:12.5px;color:var(--gold)}
+.p .st.no{color:rgba(246,241,231,.5)}
+/* نموذج التقييم */
+dialog{width:min(860px,100vw);max-width:100vw;max-height:100svh;margin:auto;padding:0;border:0;border-radius:28px;background:var(--mud);color:var(--lime);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(232,194,122,.25)}
+dialog::backdrop{background:rgba(20,12,7,.75);backdrop-filter:blur(3px)}
+@media (max-width:700px){dialog{border-radius:0;height:100svh;max-height:none}}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:18px 22px;background:linear-gradient(180deg,var(--mud2),var(--mud));border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font:700 26px/1.2 TD,serif}
+.dh p{margin:0;font-size:13.5px;opacity:.7}
+.dh .x{margin-inline-start:auto}
+.db{padding:8px 22px 24px}
+.scale{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;opacity:.7;margin:10px 0 4px}
+div.it{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center}
+.it .t{font-size:15px}
+.it .t i{font-style:normal;color:var(--goldD);font-size:12.5px;margin-inline-start:6px;white-space:nowrap}
+.seg{display:flex;gap:4px;direction:ltr}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(246,241,231,.07);font:700 15px TS,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.seg label:hover span{background:rgba(232,194,122,.22)}
+.seg input:checked+span{background:var(--gold);color:var(--night)}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){div.it{grid-template-columns:1fr}.seg span{width:100%;min-width:40px}.seg{justify-content:space-between}.seg label{flex:1}}
+.it.miss .t{color:var(--bad)}
+h3.sec{margin:26px 0 4px;font:700 19px TD,serif;color:var(--gold)}
+.df{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;background:linear-gradient(0deg,var(--mud2),var(--mud));border-top:1px solid var(--line)}
+.df .tot{font-size:14px;opacity:.85}
+.df .tot b{font:700 30px TD,serif;color:var(--gold);margin-inline-end:4px}
+.df .sp{margin-inline-start:auto}
+.meta{font-size:12.5px;opacity:.6;margin-top:6px}
+/* الجدول السنوي */
+.tw{overflow-x:auto;margin-top:18px;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(232,194,122,.2)}
+table{width:100%;border-collapse:collapse;min-width:880px;background:rgba(36,22,13,.4)}
+th,td{padding:12px 12px;text-align:center;border-bottom:1px solid var(--line);font-size:14.5px}
+th{font-weight:700;font-size:13px;color:var(--gold);background:rgba(36,22,13,.6);position:sticky;top:0}
+th small{display:block;font-weight:400;opacity:.75;color:var(--lime)}
+td:first-child,th:first-child{text-align:right}
+td.n b{display:block}td.n small{opacity:.6;font-size:12px}
+td input[type=number]{width:78px;min-height:40px;text-align:center;padding:0 6px}
+td.total{font:700 22px TD,serif;color:var(--gold)}
+.grade{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(246,241,231,.08)}
+.grade.a{background:var(--gold);color:var(--night)}.grade.b{background:rgba(232,194,122,.35)}.grade.d{background:rgba(242,166,156,.25);color:var(--bad)}
+.note{font-size:13px;opacity:.7;margin:14px 4px 0;line-height:1.8}
+/* الموظفين */
+.emps{display:grid;gap:10px;margin-top:14px}
+.e{display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:10px;align-items:center}
+@media (max-width:640px){.e{grid-template-columns:1fr}}
+/* الدخول */
+.login{max-width:400px;margin:8vh auto 0;text-align:center}
+.login .card{border-radius:999px 999px 26px 26px;padding-top:70px}
+.login h2{font:700 26px TD,serif;margin:0 0 6px}
+.login input{margin-bottom:10px;text-align:center}
+.login .btn{width:100%;height:52px}
+.empty{padding:40px 10px;text-align:center;opacity:.7}
+/* الطباعة */
+.ph{display:none}
+@media print{
+  body{background:#fff;color:#2B2925}body::before{display:none}
+  .top,.bar,.no-print,dialog,#people,#emps-v{display:none!important}
+  .ph{display:block;font:700 22px TD,serif;color:#6E4A1F;margin:0 0 10px}
+  .tw{box-shadow:none}table{background:none;min-width:0}
+  th{background:#F3EADB;color:#6E4A1F;position:static}th small{color:#2B2925}
+  th,td{border-bottom:1px solid #ddd;font-size:11.5px;padding:7px}
+  td.total{color:#6E4A1F}td input{border:0;background:none;color:#2B2925;width:auto}
+  .grade{background:none!important;color:#2B2925!important;padding:0}
+  .note{color:#555}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <section class="login" id="login" hidden>
+    <div class="card">
+      <h2>تقييم الموظفين</h2>
+      <p class="sub" style="margin-bottom:18px">سجّل دخولك بحساب البوابة</p>
+      <form id="lf">
+        <input type="text" id="lu" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="none" dir="ltr" required aria-label="اسم المستخدم">
+        <input type="password" id="lp" placeholder="كلمة المرور" autocomplete="current-password" dir="ltr" required aria-label="كلمة المرور">
+        <button class="btn g" id="lgo">دخول</button>
+        <p class="msg bad" id="lmsg" role="alert"></p>
+      </form>
+      <a href="./" style="font-size:14px">الرجوع للبوابة</a>
+    </div>
+  </section>
+
+  <section class="login" id="denied" hidden>
+    <div class="card">
+      <h2>ما عندك صلاحية</h2>
+      <p class="sub">تقييم الموظفين متاح لمن أعطاه مدير الحسابات الصلاحية.</p>
+      <p style="margin-top:18px"><a href="profile.html">ملفي</a> · <a href="./">البوابة</a></p>
+    </div>
+  </section>
+
+  <main id="main" hidden>
+    <div class="top">
+      <a class="home" href="./">← بوابة رتّل</a>
+      <span class="sp"></span>
+      <a class="btn sm" href="profile.html" id="who">ملفي</a>
+      <button class="btn sm" id="out" type="button">تسجيل خروج</button>
+    </div>
+    <h1>تقييم الموظفين</h1>
+    <p class="sub">تقييم ربعي لعشرين جدارة، والتقييم السنوي يُحسب منه تلقائيًا.</p>
+
+    <div class="bar">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-v="1" aria-selected="true">الربع الأول</button>
+        <button role="tab" data-v="2">الربع الثاني</button>
+        <button role="tab" data-v="3">الربع الثالث</button>
+        <button role="tab" data-v="4">الربع الرابع</button>
+        <button role="tab" data-v="y">التقييم السنوي</button>
+        <button role="tab" data-v="e">الموظفون</button>
+      </div>
+      <select id="year" aria-label="السنة"></select>
+      <span class="progress" id="prog"></span>
+    </div>
+    <p class="msg" id="gmsg" role="status"></p>
+
+    <div id="people" class="people" aria-live="polite"></div>
+
+    <section id="annual" hidden>
+      <p class="ph" id="ph"></p>
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th>الموظف</th>
+            <th>تنفيذ الخطة التشغيلية<small>من 30</small></th>
+            <th>الجدارات<small>من 40</small></th>
+            <th>التأخير<small>من 10</small></th>
+            <th>الغياب<small>من 20</small></th>
+            <th>المجموع<small>من 100</small></th>
+            <th>التقدير</th>
+            <th>الأرباع</th>
+          </tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <p class="note">درجة تنفيذ الخطة يدخلها المقيّم هنا. باقي الأعمدة تنحسب من التقييمات الربعية: الجدارات بأوزانها (40٪)، والتأخير (10٪)، والغياب (20٪). إذا ما اكتملت الأرباع الأربعة، ينحسب من متوسط الأرباع المقيّمة.</p>
+      <div class="no-print" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn g" id="print" type="button">طباعة التقييم السنوي</button>
+        <button class="btn" id="csv" type="button">تنزيل Excel (CSV)</button>
+      </div>
+    </section>
+
+    <section id="emps-v" class="card" hidden>
+      <h2 style="margin:0 0 4px;font:700 24px TD,serif">قائمة الموظفين المقيَّمين</h2>
+      <p class="sub" style="font-size:14px">الحذف من القائمة ما يمسح تقييماته السابقة من الجدول.</p>
+      <div class="emps" id="emps"></div>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn" id="addE" type="button">+ إضافة موظف</button>
+        <button class="btn g" id="saveE" type="button">حفظ القائمة</button>
+      </div>
+      <p class="msg" id="emsg" role="status"></p>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dn">
+  <form id="ef" method="dialog">
+    <div class="dh">
+      <div><h2 id="dn"></h2><p id="dq"></p></div>
+      <button class="btn sm x" type="button" id="dx">إغلاق</button>
+    </div>
+    <div class="db">
+      <div class="scale"><span>5 ممتاز</span><span>4 جيد جدًا</span><span>3 جيد</span><span>2 مقبول</span><span>1 ضعيف</span></div>
+      <div id="items"></div>
+      <h3 class="sec">الانضباط</h3>
+      <div class="scale"><span>5 = لا يوجد</span><span>0 = كثير</span></div>
+      <div id="disc"></div>
+      <h3 class="sec">ملاحظات المقيّم</h3>
+      <textarea id="notes" aria-label="ملاحظات المقيّم" placeholder="نقاط القوة، وما يحتاج تطوير…"></textarea>
+      <p class="meta" id="dmeta"></p>
+    </div>
+    <div class="df">
+      <span class="tot"><b id="dt">—</b>نسبة الربع</span>
+      <span class="msg" id="dmsg" role="status" style="margin:0"></span>
+      <span class="sp"></span>
+      <button class="btn g" id="dsave" type="submit">حفظ التقييم</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbyXs0jKcR9Xlt-Wd1OXl8RYFrlqQWsw3w4CeLTSZ6QTRpqnaQs7iCsRObuXrLBfdjtT/exec', TK = 'ratl-token';
+  // أوزان التقييم السنوي (من ملف التقييم النهائي) — بنفس ترتيب الجدارات العشرين
+  var W = [1.5, 1.5, 1.5, 0, 0, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 4, 4, 5, 2.5, 2.5, 4.5, 4, 0, 0];
+  var QN = { 1: 'الربع الأول', 2: 'الربع الثاني', 3: 'الربع الثالث', 4: 'الربع الرابع' };
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { view: '1', year: '', data: null, me: null };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function api(o) { o.token = tok(); return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), redirect: 'follow' }).then(function (r) { return r.json(); }); }
+  function tok() { try { return localStorage.getItem(TK) || sessionStorage.getItem(TK) || ''; } catch (e) { return ''; } }
+  function clearTok() { try { localStorage.removeItem(TK); sessionStorage.removeItem(TK); } catch (e) {} }
+  function say(n, t, ok) { n.textContent = t; n.className = 'msg ' + (ok ? 'ok' : 'bad'); }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function fmt(n) { return n == null ? '—' : String(r1(n)); }
+
+  // ===== الدخول =====
+  function show(id) { ['login', 'denied', 'main'].forEach(function (k) { $(k).hidden = k !== id; }); }
+  function showLogin() { show('login'); try { $('lu').value = localStorage.getItem('ratl-staff-user') || ''; } catch (e) {} ($('lu').value ? $('lp') : $('lu')).focus(); }
+  $('lf').onsubmit = function (e) {
+    e.preventDefault(); var go = $('lgo'); go.disabled = true; $('lmsg').textContent = '';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'auth_login', u: $('lu').value.trim(), pw: $('lp').value, remember: true }) }).then(function (r) { return r.json(); }).then(function (r) {
+      go.disabled = false;
+      if (!r.ok) { $('lmsg').textContent = r.err === 'locked' ? 'انقفل الدخول 15 دقيقة بسبب محاولات خاطئة كثيرة.' : 'اسم المستخدم أو كلمة المرور غير صحيحة.'; return; }
+      try { localStorage.setItem(TK, r.token); localStorage.setItem('ratl-staff-user', r.me.user); } catch (x) {}
+      load();
+    }).catch(function () { go.disabled = false; $('lmsg').textContent = 'تعذّر الاتصال. جرّب مرة ثانية.'; });
+  };
+  $('out').onclick = function () { clearTok(); try { localStorage.removeItem('ratl-welcomed'); } catch (e) {} location.reload(); };
+
+  // ===== السنة =====
+  var y0 = new Date().getFullYear();
+  for (var y = y0 + 1; y >= y0 - 3; y--) { var o = el('option', null, String(y)); o.value = String(y); $('year').appendChild(o); }
+  try { S.year = localStorage.getItem('ratl-hr-year') || String(y0); } catch (e) { S.year = String(y0); }
+  $('year').value = S.year;
+  $('year').onchange = function () { S.year = this.value; try { localStorage.setItem('ratl-hr-year', S.year); } catch (e) {} load(); };
+
+  function load() {
+    if (!tok()) return showLogin();
+    say($('gmsg'), 'جاري التحميل…', true);
+    api({ type: 'hr_get', year: S.year }).then(function (r) {
+      if (!r.ok) {
+        if (r.err === 'session') { clearTok(); return showLogin(); }
+        if (r.err === 'forbidden') return show('denied');
+        return say($('gmsg'), 'صار خطأ في التحميل. حدّث الصفحة.');
+      }
+      S.data = r; S.me = r.me; $('gmsg').textContent = '';
+      $('who').textContent = (r.me.name || '').split(' ')[0] + ' · ملفي';
+      show('main'); render();
+    }).catch(function () { show('main'); say($('gmsg'), 'تعذّر الاتصال بالسيرفر. تأكد من الإنترنت وحدّث الصفحة.'); });
+  }
+
+  // ===== الحساب =====
+  function qOf(emp, q) { var f = null; (S.data.quarters || []).forEach(function (x) { if (x.emp === emp && x.q === q) f = x; }); return f; }
+  function qPct(x) { var s = 0; x.scores.forEach(function (v) { s += v; }); return s / (x.scores.length * 5) * 100; }
+  function annualOf(emp) {
+    var qs = [1, 2, 3, 4].map(function (q) { return qOf(emp, q); }).filter(Boolean), y = null;
+    (S.data.annual || []).forEach(function (a) { if (a.emp === emp) y = a; });
+    var out = { n: qs.length, plan: y && y.plan != null ? y.plan : null, comp: null, late: null, abs: null, total: null };
+    if (qs.length) {
+      var c = 0, l = 0, a = 0;
+      W.forEach(function (w, i) { if (!w) return; var s = 0; qs.forEach(function (x) { s += x.scores[i]; }); c += w * (s / qs.length) / 5; });
+      qs.forEach(function (x) { l += x.late; a += x.absent; });
+      out.comp = c; out.late = 10 * (l / qs.length) / 5; out.abs = 20 * (a / qs.length) / 5;
+    }
+    if (out.comp != null && out.plan != null) out.total = out.plan + out.comp + out.late + out.abs;
+    return out;
+  }
+  function grade(t) { if (t == null) return ['—', '']; if (t >= 90) return ['ممتاز', 'a']; if (t >= 80) return ['جيد جدًا', 'b']; if (t >= 70) return ['جيد', '']; if (t >= 60) return ['مقبول', '']; return ['غير مرضٍ', 'd']; }
+
+  // ===== العرض =====
+  [].forEach.call($('tabs').children, function (b) {
+    b.onclick = function () { S.view = b.dataset.v; [].forEach.call($('tabs').children, function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); render(); };
+  });
+  function render() {
+    if (!S.data) return;
+    var v = S.view, emps = S.data.employees;
+    $('people').hidden = !/^[1-4]$/.test(v); $('annual').hidden = v !== 'y'; $('emps-v').hidden = v !== 'e';
+    if (/^[1-4]$/.test(v)) {
+      var q = +v, done = 0, box = $('people'); box.replaceChildren();
+      if (!emps.length) box.appendChild(el('p', 'empty', 'ما فيه موظفين. أضفهم من تبويب «الموظفون».'));
+      emps.forEach(function (e) {
+        var x = qOf(e.id, q), pct = x ? qPct(x) : null; if (x) done++;
+        var b = el('button', 'p'); b.type = 'button';
+        var ring = el('span', 'ring' + (x ? '' : ' none')); ring.style.setProperty('--v', pct || 0); ring.appendChild(el('span', null, x ? Math.round(pct) + '٪' : 'لم يُقيّم'));
+        var t = el('span'); t.appendChild(el('b', null, e.name)); if (e.title) t.appendChild(el('small', null, e.title));
+        t.appendChild(el('span', 'st' + (x ? '' : ' no'), x ? 'قيّمه ' + x.by : 'اضغط للتقييم'));
+        b.appendChild(ring); b.appendChild(t);
+        b.setAttribute('aria-label', 'تقييم ' + e.name + (x ? '، النسبة ' + Math.round(pct) + '٪' : '، لم يُقيّم'));
+        b.onclick = function () { openForm(e, q); };
+        box.appendChild(b);
+      });
+      $('prog').innerHTML = ''; $('prog').appendChild(document.createTextNode('قُيّم ')); $('prog').appendChild(el('b', null, String(done))); $('prog').appendChild(document.createTextNode(' من ' + emps.length + ' في ' + QN[q] + ' ' + S.year));
+    } else if (v === 'y') { renderAnnual(); $('prog').textContent = 'سنة ' + S.year; }
+    else { renderEmps(); $('prog').textContent = ''; }
+  }
+
+  // ===== نموذج التقييم الربعي =====
+  var CUR = null;
+  function segRow(name, label, max, min, val, extra) {
+    var fs = el('div', 'it'); var t = el('span', 't', label); t.id = 'l-' + name; if (extra) t.appendChild(el('i', null, extra)); fs.appendChild(t);
+    var seg = el('div', 'seg'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-labelledby', 'l-' + name);
+    for (var n = min; n <= max; n++) { var l = el('label'), i = el('input'); i.type = 'radio'; i.name = name; i.value = n; if (val === n) i.checked = true; i.setAttribute('aria-label', String(n)); l.appendChild(i); l.appendChild(el('span', null, String(n))); seg.appendChild(l); }
+    fs.appendChild(seg); return fs;
+  }
+  function openForm(e, q) {
+    var x = qOf(e.id, q); CUR = { e: e, q: q };
+    $('dn').textContent = e.name; $('dq').textContent = (e.title ? e.title + ' · ' : '') + QN[q] + ' ' + S.year;
+    var box = $('items'); box.replaceChildren();
+    S.data.items.forEach(function (it, i) { box.appendChild(segRow('s' + i, (i + 1) + '. ' + it, 5, 1, x ? x.scores[i] : null, W[i] ? 'وزنه السنوي ' + W[i] + '٪' : 'ربعي فقط')); });
+    var d = $('disc'); d.replaceChildren();
+    d.appendChild(segRow('late', 'التأخيرات غير المبررة خلال الربع', 5, 0, x ? x.late : null, 'وزنه السنوي 10٪'));
+    d.appendChild(segRow('absent', 'الغياب بدون عذر رسمي خلال الربع', 5, 0, x ? x.absent : null, 'وزنه السنوي 20٪'));
+    $('notes').value = x ? x.notes : '';
+    $('dmeta').textContent = x ? 'آخر تقييم: ' + x.by + ' — ' + x.at : '';
+    $('dmsg').textContent = ''; calc();
+    $('dlg').showModal(); $('dlg').querySelector('.db').scrollTop = 0;
+  }
+  function vals() {
+    var f = $('ef'), sc = S.data.items.map(function (_, i) { var c = f.querySelector('input[name=s' + i + ']:checked'); return c ? +c.value : null; });
+    var gl = function (n) { var c = f.querySelector('input[name=' + n + ']:checked'); return c ? +c.value : null; };
+    return { scores: sc, late: gl('late'), absent: gl('absent') };
+  }
+  function calc() {
+    var v = vals(), s = 0, n = 0; v.scores.forEach(function (x) { if (x != null) { s += x; n++; } });
+    $('dt').textContent = n ? Math.round(s / (v.scores.length * 5) * 100) + '٪' : '—';
+    $('dsave').textContent = n < v.scores.length ? 'باقي ' + (v.scores.length - n) + ' جدارة' : 'حفظ التقييم';
+    if (!$('ef').querySelector('.it.miss')) $('dmsg').textContent = '';
+  }
+  $('ef').addEventListener('change', function (e) { var fs = e.target.closest('.it'); if (fs) fs.classList.remove('miss'); calc(); });
+  $('dx').onclick = function () { $('dlg').close(); };
+  $('ef').onsubmit = function (ev) {
+    ev.preventDefault();
+    var v = vals(), miss = [];
+    v.scores.forEach(function (x, i) { if (x == null) miss.push($('ef').querySelector('input[name=s' + i + ']').closest('.it')); });
+    if (v.late == null) miss.push($('ef').querySelector('input[name=late]').closest('.it'));
+    if (v.absent == null) miss.push($('ef').querySelector('input[name=absent]').closest('.it'));
+    if (miss.length) { miss.forEach(function (f) { f.classList.add('miss'); }); miss[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); say($('dmsg'), 'فيه ' + miss.length + ' بند بدون درجة (باللون الأحمر).'); return; }
+    var b = $('dsave'); b.disabled = true; say($('dmsg'), 'جاري الحفظ…', true);
+    api({ type: 'hr_save_q', year: S.year, q: CUR.q, emp: CUR.e.id, scores: v.scores, late: v.late, absent: v.absent, notes: $('notes').value }).then(function (r) {
+      b.disabled = false;
+      if (!r.ok) return say($('dmsg'), r.err === 'session' ? 'انتهت الجلسة، سجّل دخولك من جديد.' : 'ما انحفظ. جرّب مرة ثانية.');
+      var qs = S.data.quarters.filter(function (x) { return !(x.emp === CUR.e.id && x.q === CUR.q); });
+      qs.push({ emp: CUR.e.id, q: CUR.q, scores: v.scores, late: v.late, absent: v.absent, notes: $('notes').value, by: r.by, at: r.at });
+      S.data.quarters = qs; $('dlg').close(); render(); say($('gmsg'), 'انحفظ تقييم ' + CUR.e.name + ' — ' + QN[CUR.q] + ' ✓', true);
+    }).catch(function () { b.disabled = false; say($('dmsg'), 'تعذّر الاتصال. جرّب مرة ثانية.'); });
+  };
+
+  // ===== السنوي =====
+  function renderAnnual() {
+    var tb = $('tb'); tb.replaceChildren(); $('ph').textContent = 'التقييم السنوي للموظفين — جمعية رتّل — ' + S.year;
+    S.data.employees.forEach(function (e) {
+      var a = annualOf(e.id), tr = el('tr'), g = grade(a.total);
+      var n = el('td', 'n'); n.appendChild(el('b', null, e.name)); if (e.title) n.appendChild(el('small', null, e.title)); tr.appendChild(n);
+      var pt = el('td'), inp = el('input'); inp.type = 'number'; inp.min = 0; inp.max = 30; inp.step = 1; inp.inputMode = 'numeric'; inp.value = a.plan == null ? '' : a.plan; inp.setAttribute('aria-label', 'تنفيذ الخطة التشغيلية لـ ' + e.name + ' من 30'); pt.appendChild(inp); tr.appendChild(pt);
+      inp.onchange = function () {
+        var val = inp.value === '' ? '' : Math.max(0, Math.min(30, Math.round(+inp.value))); inp.value = val; inp.disabled = true;
+        api({ type: 'hr_save_y', year: S.year, emp: e.id, plan: val }).then(function (r) {
+          inp.disabled = false; if (!r.ok) return say($('gmsg'), 'ما انحفظت درجة ' + e.name + '.');
+          S.data.annual = S.data.annual.filter(function (x) { return x.emp !== e.id; }); S.data.annual.push({ emp: e.id, plan: val === '' ? null : val, notes: '', by: r.by, at: r.at });
+          renderAnnual(); say($('gmsg'), 'انحفظت درجة تنفيذ الخطة لـ ' + e.name + ' ✓', true);
+        }).catch(function () { inp.disabled = false; say($('gmsg'), 'تعذّر الاتصال.'); });
+      };
+      [a.comp, a.late, a.abs].forEach(function (v) { tr.appendChild(el('td', null, fmt(v))); });
+      tr.appendChild(el('td', 'total', fmt(a.total)));
+      var gt = el('td'); gt.appendChild(el('span', 'grade ' + g[1], g[0])); tr.appendChild(gt);
+      tr.appendChild(el('td', null, a.n + ' من 4'));
+      tb.appendChild(tr);
+    });
+  }
+  $('print').onclick = function () { window.print(); };
+  $('csv').onclick = function () {
+    var rows = [['الموظف', 'المسمى', 'تنفيذ الخطة (30)', 'الجدارات (40)', 'التأخير (10)', 'الغياب (20)', 'المجموع (100)', 'التقدير', 'الأرباع المقيّمة']];
+    S.data.employees.forEach(function (e) { var a = annualOf(e.id); rows.push([e.name, e.title || '', fmt(a.plan), fmt(a.comp), fmt(a.late), fmt(a.abs), fmt(a.total), grade(a.total)[0], a.n]); });
+    rows.push([]); rows.push(['التفصيل الربعي']); rows.push(['الموظف', 'الربع'].concat(S.data.items, ['التأخير', 'الغياب', 'النسبة ٪', 'ملاحظات', 'المقيّم']));
+    S.data.employees.forEach(function (e) { [1, 2, 3, 4].forEach(function (q) { var x = qOf(e.id, q); if (x) rows.push([e.name, q].concat(x.scores, [x.late, x.absent, Math.round(qPct(x)), x.notes, x.by])); }); });
+    var csv = '﻿' + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'تقييم-الموظفين-' + S.year + '.csv'; a.click();
+  };
+
+  // ===== الموظفون =====
+  var EDIT = [];
+  function renderEmps() { EDIT = S.data.employees.map(function (e) { return { id: e.id, name: e.name, title: e.title }; }); drawEmps(); }
+  function drawEmps() {
+    var box = $('emps'); box.replaceChildren();
+    EDIT.forEach(function (e, i) {
+      var r = el('div', 'e'), n = el('input'), t = el('input'), d = el('button', 'btn sm del', 'حذف');
+      n.type = t.type = 'text'; n.value = e.name; t.value = e.title || ''; n.placeholder = 'اسم الموظف'; t.placeholder = 'المسمى الوظيفي (اختياري)';
+      n.setAttribute('aria-label', 'اسم الموظف'); t.setAttribute('aria-label', 'المسمى الوظيفي');
+      n.oninput = function () { e.name = n.value; }; t.oninput = function () { e.title = t.value; };
+      d.type = 'button'; d.onclick = function () { EDIT.splice(i, 1); drawEmps(); };
+      r.appendChild(n); r.appendChild(t); r.appendChild(d); box.appendChild(r);
+    });
+  }
+  $('addE').onclick = function () { EDIT.push({ id: 'e' + Date.now().toString(36), name: '', title: '' }); drawEmps(); var ins = $('emps').querySelectorAll('input'); ins[ins.length - 2].focus(); };
+  $('saveE').onclick = function () {
+    var list = EDIT.filter(function (e) { return e.name.trim(); }), b = $('saveE'); b.disabled = true;
+    api({ type: 'hr_emps', employees: list }).then(function (r) {
+      b.disabled = false; if (!r.ok) return say($('emsg'), 'ما انحفظت القائمة.');
+      S.data.employees = r.employees; renderEmps(); say($('emsg'), 'انحفظت القائمة (' + r.employees.length + ' موظف) ✓', true);
+    }).catch(function () { b.disabled = false; say($('emsg'), 'تعذّر الاتصال.'); });
+  };
+
+  load();
+})();
+</script>
+</body>
+</html>
