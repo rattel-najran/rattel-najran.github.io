@@ -126,6 +126,7 @@ td.total{font:700 22px TD,serif;color:var(--gold)}
 </head>
 <body>
 <div class="w">
+  <p class="empty" id="boot" role="status" style="margin-top:30vh">جاري تحميل التقييمات…</p>
   <section class="login" id="login" hidden>
     <div class="card">
       <h2>تقييم الموظفين</h2>
@@ -253,7 +254,7 @@ td.total{font:700 22px TD,serif;color:var(--gold)}
   function fmt(n) { return n == null ? '—' : String(r1(n)); }
 
   // ===== الدخول =====
-  function show(id) { ['login', 'denied', 'main'].forEach(function (k) { $(k).hidden = k !== id; }); }
+  function show(id) { $('boot').hidden = true; ['login', 'denied', 'main'].forEach(function (k) { $(k).hidden = k !== id; }); }
   function showLogin() { show('login'); try { $('lu').value = localStorage.getItem('ratl-staff-user') || ''; } catch (e) {} ($('lu').value ? $('lp') : $('lu')).focus(); }
   $('lf').onsubmit = function (e) {
     e.preventDefault(); var go = $('lgo'); go.disabled = true; $('lmsg').textContent = '';
