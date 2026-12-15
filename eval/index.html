@@ -792,7 +792,7 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
     var d = el('div', 'u ro' + (u.active ? '' : ' off'));
     var h = el('div'); h.appendChild(el('b', null, u.name)); h.appendChild(el('span', 'badge', ROLE[u.role])); if (!u.active) h.appendChild(el('span', 'badge', 'موقوف')); d.appendChild(h);
     d.appendChild(el('div', 'k', (u.title ? u.title + ' · ' : '') + u.user + (u.evaluated ? '' : ' · ما يُقيَّم')));
-    d.appendChild(el('div', null, evText(u) + (u.role !== 'observer' && (u.evaluates.length || u.role === 'hr') ? ' · ' + itemsText(u) : '') + (u.plan ? ' · يقيّم تنفيذ الخطة التشغيلية' : '')));
+    d.appendChild(el('div', null, evText(u) + (u.role !== 'observer' && (u.evaluates.length || u.role === 'hr') ? ' · ' + itemsText(u) : '') + (u.plan ? ' · يقيّم تنفيذ الخطة التشغيلية' : '') + (u.approve && u.role !== 'hr' ? ' · يعتمد موظف الربع' : '')));
     return d;
   }
   function uRow(u, isNew) {
@@ -807,7 +807,7 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
     d.appendChild(g);
     var r2 = el('div', 'row2');
     var mk = function (lbl, checked, dis) { var l = el('label', 'chk'), i = el('input'); i.type = 'checkbox'; i.checked = checked; i.disabled = !!dis; l.appendChild(i); l.appendChild(document.createTextNode(lbl)); r2.appendChild(l); return i; };
-    var active = mk('الحساب فعّال', u.active !== false, self), evd = mk('يُقيَّم (يظهر في قائمة التقييم)', u.evaluated !== false), pl = mk('يقيّم تنفيذ الخطة التشغيلية', !!u.plan);
+    var active = mk('الحساب فعّال', u.active !== false, self), evd = mk('يُقيَّم (يظهر في قائمة التقييم)', u.evaluated !== false), pl = mk('يقيّم تنفيذ الخطة التشغيلية', !!u.plan), apv = mk('يعتمد موظف الربع', !!u.approve);
     var pw = el('input'); pw.type = 'text'; pw.dir = 'ltr'; pw.placeholder = isNew ? 'كلمة مرور مؤقتة (8+)' : 'كلمة مرور جديدة (اختياري)'; pw.style.maxWidth = '240px'; pw.autocomplete = 'off'; r2.appendChild(pw);
     d.appendChild(r2);
     // من يقيّم
@@ -826,7 +826,7 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
     it.appendChild(il); d.appendChild(it);
     var sync = function () {
       boxes.forEach(function (b) { b.disabled = allI.checked; }); ibox.forEach(function (b) { b.disabled = allJI.checked; });
-      var hrR = role.value === 'hr', obs = role.value === 'observer'; ev.hidden = hrR || obs; it.hidden = hrR || obs; pl.parentNode.hidden = obs;
+      var hrR = role.value === 'hr', obs = role.value === 'observer'; ev.hidden = hrR || obs; it.hidden = hrR || obs; pl.parentNode.hidden = obs; apv.parentNode.hidden = obs || hrR;
     };
     allI.onchange = allJI.onchange = role.onchange = sync; sync();
     var acts = el('div', 'acts'), sv = el('button', 'btn g sm', isNew ? 'إضافة الموظف' : 'حفظ'); sv.type = 'button'; acts.appendChild(sv);
@@ -839,7 +839,7 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
       if (itm && !itm.length && evs.length) return say($('umsg'), 'اختر جدارة وحدة على الأقل لـ ' + name.value.trim() + '، أو «كل الجدارات».');
       if (!name.value.trim() || !user.value.trim()) return say($('umsg'), 'الاسم واسم المستخدم مطلوبين.');
       sv.disabled = true;
-      api({ type: 'user_save', user: { id: isNew ? '' : u.id, user: user.value.trim(), name: name.value.trim(), title: title.value.trim(), role: role.value, active: active.checked, evaluated: evd.checked, evaluates: evs, plan: pl.checked && role.value !== 'observer', items: itm, pw: pw.value } }).then(function (r) {
+      api({ type: 'user_save', user: { id: isNew ? '' : u.id, user: user.value.trim(), name: name.value.trim(), title: title.value.trim(), role: role.value, active: active.checked, evaluated: evd.checked, evaluates: evs, plan: pl.checked && role.value !== 'observer', approve: apv.checked && role.value !== 'observer', items: itm, pw: pw.value } }).then(function (r) {
         sv.disabled = false; if (!r.ok) return say($('umsg'), err(r));
         var okm = (isNew ? 'انضاف ' : 'انحفظ ') + name.value.trim() + (pw.value ? ' — بلّغه بكلمة المرور، وبيطلب منه تغييرها أول دخول' : '') + ' ✓';
         drawUsers(); say($('umsg'), okm, true);
