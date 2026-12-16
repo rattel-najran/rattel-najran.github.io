@@ -714,7 +714,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
 
   // ===== الموارد البشرية =====
   function assignedTo(empId) {
-    return (S.d.assign || []).filter(function (u) { if (!u.active || u.role === 'observer') return false; if (u.role === 'hr') return true; if (u.id === empId) return false; return u.evaluates.indexOf('*') >= 0 || u.evaluates.indexOf(empId) >= 0; }); // عبدالكريم + من يعطيهم الصلاحية // مقيّم واحد: مدير الموارد البشرية
+    return (S.d.assign || []).filter(function (u) { if (!u.active || u.role === 'observer') return false; if (u.role !== 'hr' && u.id === empId) return false; return u.evaluates.indexOf('*') >= 0 || u.evaluates.indexOf(empId) >= 0; }); // حسب الصلاحيات اللي يحددها مدير الموارد البشرية
   }
   function qData(empId, q) {
     var A = S.d.all, at = null; A.att.forEach(function (x) { if (x.emp === empId && x.q === q) at = x; });
@@ -977,10 +977,10 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
   function nameOf(id) { var u = (S.users || []).filter(function (x) { return x.id === id; })[0]; return u ? u.name : id; }
   function evText(u) {
     if (u.role === 'observer') return 'مراقب — ما يقيّم';
-    var t = (u.role === 'hr' || u.evaluates.indexOf('*') >= 0) ? 'يقيّم: الكل' : (u.evaluates.length ? 'يقيّم: ' + u.evaluates.map(nameOf).join('، ') : 'ما يقيّم أحد');
+    var t = (u.evaluates.indexOf('*') >= 0) ? 'يقيّم: الكل' : (u.evaluates.length ? 'يقيّم: ' + u.evaluates.map(nameOf).join('، ') : 'ما يقيّم أحد');
     return t;
   }
-  function itemsText(u) { if (u.role === 'hr') return 'كل الجدارات'; if (u.items == null) return 'كل الجدارات (عدا الالتزام بالمواعيد)'; return u.items.filter(function (i) { return i !== 18; }).length + ' من 19 جدارة'; }
+  function itemsText(u) { if (u.items == null) return u.role === 'hr' ? 'كل الجدارات' : 'كل الجدارات (عدا الالتزام بالمواعيد)'; return u.items.length + ' من ' + (u.role === 'hr' ? 20 : 19) + ' جدارة'; }
   function roRow(u) {
     var d = el('div', 'u ro' + (u.active ? '' : ' off'));
     var h = el('div'); h.appendChild(el('b', null, u.name)); h.appendChild(el('span', 'badge', ROLE[u.role])); if (!u.active) h.appendChild(el('span', 'badge', 'موقوف')); d.appendChild(h);
@@ -1008,7 +1008,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     ev.appendChild(sm);
     var lst = el('div', 'evlist'), allL = el('label'), allI = el('input'); allI.type = 'checkbox'; allI.checked = (u.evaluates || []).indexOf('*') >= 0; allL.appendChild(allI); allL.appendChild(document.createTextNode('الكل')); lst.appendChild(allL);
     var boxes = [];
-    (S.users || []).filter(function (x) { return x.evaluated && x.id !== u.id; }).forEach(function (x) { var l = el('label'), i = el('input'); i.type = 'checkbox'; i.value = x.id; i.checked = (u.evaluates || []).indexOf(x.id) >= 0; l.appendChild(i); l.appendChild(document.createTextNode(x.name)); lst.appendChild(l); boxes.push(i); });
+    (S.users || []).filter(function (x) { return x.evaluated && (x.id !== u.id || u.role === 'hr'); }).forEach(function (x) { var l = el('label'), i = el('input'); i.type = 'checkbox'; i.value = x.id; i.checked = (u.evaluates || []).indexOf(x.id) >= 0; l.appendChild(i); l.appendChild(document.createTextNode(x.name)); lst.appendChild(l); boxes.push(i); });
     ev.appendChild(lst); d.appendChild(ev);
     // الجدارات اللي يقيّمها
     var it = el('details', 'evs'), its = el('summary', null, 'الجدارات اللي يقيّمها: ' + itemsText({ role: u.role || 'staff', items: u.items === undefined ? null : u.items }));
@@ -1018,8 +1018,9 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     S.d.items.forEach(function (t, i) { var l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = i; c.checked = u.items == null || u.items.indexOf(i) >= 0; l.appendChild(c); l.appendChild(document.createTextNode((i + 1) + '. ' + t)); if (i === 18) { c.checked = false; c.disabled = true; c.dataset.lock = '1'; l.appendChild(el('i', null, ' (لمدير الموارد البشرية فقط)')).style.cssText = 'font-style:normal;opacity:.65'; } il.appendChild(l); ibox.push(c); });
     it.appendChild(il); d.appendChild(it);
     var sync = function () {
-      boxes.forEach(function (b) { b.disabled = allI.checked; }); ibox.forEach(function (b) { b.disabled = allJI.checked || b.dataset.lock === '1'; });
-      var hrR = role.value === 'hr', obs = role.value === 'observer'; ev.hidden = hrR || obs; it.hidden = hrR || obs; pl.parentNode.hidden = obs; apv.parentNode.hidden = obs || hrR;
+      var hrR = role.value === 'hr', obs = role.value === 'observer';
+      boxes.forEach(function (b) { b.disabled = allI.checked; }); ibox.forEach(function (b) { if (b.dataset.lock === '1') { b.checked = hrR; b.disabled = true; } else b.disabled = allJI.checked; });
+      ev.hidden = obs; it.hidden = obs; // مدير الموارد البشرية يحدد صلاحياته بنفسه، والالتزام بالمواعيد عنده دائمًا pl.parentNode.hidden = obs; apv.parentNode.hidden = obs || hrR;
     };
     allI.onchange = allJI.onchange = role.onchange = sync; sync();
     var acts = el('div', 'acts'), sv = el('button', 'btn g sm', isNew ? 'إضافة الموظف' : 'حفظ'); sv.type = 'button'; acts.appendChild(sv);
@@ -1028,7 +1029,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     d.appendChild(acts);
     sv.onclick = function () {
       var evs = allI.checked ? ['*'] : boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
-      var itm = allJI.checked ? null : ibox.filter(function (b) { return b.checked && b.dataset.lock !== '1'; }).map(function (b) { return +b.value; });
+      var itm = allJI.checked ? null : ibox.filter(function (b) { return b.checked && (b.dataset.lock !== '1' || role.value === 'hr'); }).map(function (b) { return +b.value; });
       if (itm && !itm.length && evs.length) return say($('umsg'), 'اختر جدارة وحدة على الأقل لـ ' + name.value.trim() + '، أو «كل الجدارات».');
       if (!name.value.trim() || !user.value.trim()) return say($('umsg'), 'الاسم واسم المستخدم مطلوبين.');
       sv.disabled = true;
