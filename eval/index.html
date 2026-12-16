@@ -692,7 +692,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
 
   // ===== الموارد البشرية =====
   function assignedTo(empId) {
-    return (S.d.assign || []).filter(function (u) { if (!u.active || u.id === empId || u.role === 'observer') return false; if (u.role === 'hr') return true; return u.evaluates.indexOf('*') >= 0 || u.evaluates.indexOf(empId) >= 0; });
+    return (S.d.assign || []).filter(function (u) { if (!u.active || u.id === empId || u.role === 'observer') return false; return u.role === 'hr'; }); // مقيّم واحد: مدير الموارد البشرية
   }
   function qData(empId, q) {
     var A = S.d.all, at = null; A.att.forEach(function (x) { if (x.emp === empId && x.q === q) at = x; });
@@ -722,12 +722,12 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     $('ph').textContent = 'منصة تقييم الأداء — جمعية رتّل — ' + nm + ' ' + S.year;
     if (u !== 'y') {
       var q = +u, hr = el('tr');
-      [['الموظف'], ['المقيّمون', 'سلّموا / المطلوب'], ['نسبة الجدارات', 'متوسط المقيّمين'], ['ساعات التأخير غير المبرر', 'تدخلها هنا · كل ساعة −0.15'], ['نتيجة الربع', 'من 100'], ['']].forEach(function (h) { var c = el('th', null, h[0]); if (h[1]) c.appendChild(el('small', null, h[1])); hr.appendChild(c); });
+      [['الموظف'], ['التقييم', 'من مدير الموارد البشرية'], ['نسبة الجدارات'], ['ساعات التأخير غير المبرر', 'تدخلها هنا · كل ساعة −0.15'], ['نتيجة الربع', 'من 100'], ['']].forEach(function (h) { var c = el('th', null, h[0]); if (h[1]) c.appendChild(el('small', null, h[1])); hr.appendChild(c); });
       th.appendChild(hr);
       emps.forEach(function (e) {
         var x = qData(e.id, q), it = avgItems(x.forms), need = assignedTo(e.id), tr = el('tr');
         var n = el('td', 'n'); n.appendChild(el('b', null, e.name)); if (e.title) n.appendChild(el('small', null, e.title)); tr.appendChild(n);
-        tr.appendChild(el('td', null, x.forms.length + ' من ' + need.length));
+        tr.appendChild(el('td', x.forms.length ? 'ok' : null, x.forms.length ? 'تم ✓' : 'لم يُقيَّم'));
         tr.appendChild(el('td', null, it ? Math.round(compPct(it)) + '٪' : '—'));
         var li = el('input'); li.type = 'number'; li.min = 0; li.max = 999; li.step = 'any'; li.value = x.att ? x.att.late : ''; li.placeholder = '0'; li.setAttribute('aria-label', 'ساعات التأخير لـ ' + e.name);
         var ltd = el('td'); ltd.appendChild(li); tr.appendChild(ltd);
@@ -771,7 +771,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
         var qn = el('td', null, a.n + ' من 4'), pp2 = el('button', 'lnk', 'طباعة'); pp2.type = 'button'; pp2.style.marginInlineStart = '8px'; pp2.onclick = function () { printPages([annualPage(e, hrAnnualData(e), true)]); }; qn.appendChild(pp2); tr.appendChild(qn);
         tb.appendChild(tr);
       });
-      $('hrnote').textContent = 'تنفيذ الخطة: يدخلها المخوّل بها (الخضر المصعبي). الجدارات: بأوزانها من متوسط المقيّمين في الأرباع المقيّمة. التأخير: مجموع ساعات الأرباع، كل ساعة −0.15. الغياب: إذا كان عدد الغيابات بدون عذر 10 فأكثر تكون الدرجة صفر، وإذا أقل = ((10 − عدد الغيابات) ÷ 10) × 20، مع حسم أيام الغياب بدون عذر من الراتب.';
+      $('hrnote').textContent = 'تنفيذ الخطة: يدخلها المخوّل بها (الخضر المصعبي). الجدارات: بأوزانها من تقييم مدير الموارد البشرية في الأرباع المقيّمة. التأخير: مجموع ساعات الأرباع، كل ساعة −0.15. الغياب: إذا كان عدد الغيابات بدون عذر 10 فأكثر تكون الدرجة صفر، وإذا أقل = ((10 − عدد الغيابات) ÷ 10) × 20، مع حسم أيام الغياب بدون عذر من الراتب.';
     }
   }
   function details(e, q, x, need) {
@@ -795,8 +795,8 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
       var rows = emps.map(function (e) { var a = annualFor(e.id); return [e.name, e.title || '', fmt(a.plan), fmt(a.comp), fmt(a.late), fmt(a.abs), fmt(a.total), grade(a.total)[0]]; });
       return printPages([{ title: 'التقرير الكلي — التقييم السنوي ' + S.year, sub: 'كشف التقييم السنوي لجميع موظفي الجمعية', body: table(['الموظف', 'المسمى', 'تنفيذ الخطة (30)', 'الجدارات (40)', 'التأخير (10)', 'الغياب (20)', 'المجموع (100)', 'التقدير'], rows), sig: true }]);
     }
-    var q = +S.hrq, rows2 = emps.map(function (e) { var x = qData(e.id, q), it = avgItems(x.forms); return [e.name, e.title || '', String(x.forms.length), it ? Math.round(compPct(it)) + '٪' : '—', String(x.late || 0), fmt(qScore(it, x.late))]; });
-    printPages([{ title: 'التقرير الكلي — ' + QN[q] + ' ' + S.year, sub: 'كشف تقييم الأداء الربعي لجميع موظفي الجمعية', body: table(['الموظف', 'المسمى', 'عدد المقيّمين', 'نسبة الجدارات', 'ساعات التأخير', 'نتيجة الربع (100)'], rows2), sig: true }]);
+    var q = +S.hrq, rows2 = emps.map(function (e) { var x = qData(e.id, q), it = avgItems(x.forms); return [e.name, e.title || '', x.forms.length ? 'تم' : 'لم يُقيَّم', it ? Math.round(compPct(it)) + '٪' : '—', String(x.late || 0), fmt(qScore(it, x.late))]; });
+    printPages([{ title: 'التقرير الكلي — ' + QN[q] + ' ' + S.year, sub: 'كشف تقييم الأداء الربعي لجميع موظفي الجمعية', body: table(['الموظف', 'المسمى', 'التقييم', 'نسبة الجدارات', 'ساعات التأخير', 'نتيجة الربع (100)'], rows2), sig: true }]);
   };
   $('printEach').onclick = function () {
     var emps = S.d.employees || [], pages = [];
@@ -830,7 +830,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
   function nameOf(id) { var u = (S.users || []).filter(function (x) { return x.id === id; })[0]; return u ? u.name : id; }
   function evText(u) {
     if (u.role === 'observer') return 'مراقب — ما يقيّم';
-    var t = (u.role === 'hr' || u.evaluates.indexOf('*') >= 0) ? 'يقيّم: الكل' : (u.evaluates.length ? 'يقيّم: ' + u.evaluates.map(nameOf).join('، ') : 'ما يقيّم أحد');
+    var t = u.role === 'hr' ? 'يقيّم: الكل' : 'ما يقيّم أحد';
     return t;
   }
   function itemsText(u) { if (u.role === 'hr') return 'كل الجدارات'; if (u.items == null) return 'كل الجدارات (عدا الالتزام بالمواعيد)'; return u.items.filter(function (i) { return i !== 18; }).length + ' من 19 جدارة'; }
@@ -872,7 +872,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     it.appendChild(il); d.appendChild(it);
     var sync = function () {
       boxes.forEach(function (b) { b.disabled = allI.checked; }); ibox.forEach(function (b) { b.disabled = allJI.checked || b.dataset.lock === '1'; });
-      var hrR = role.value === 'hr', obs = role.value === 'observer'; ev.hidden = hrR || obs; it.hidden = hrR || obs; pl.parentNode.hidden = obs; apv.parentNode.hidden = obs || hrR;
+      var hrR = role.value === 'hr', obs = role.value === 'observer'; ev.hidden = true; it.hidden = true; // التقييم الربعي عند مدير الموارد البشرية وحده pl.parentNode.hidden = obs; apv.parentNode.hidden = obs || hrR;
     };
     allI.onchange = allJI.onchange = role.onchange = sync; sync();
     var acts = el('div', 'acts'), sv = el('button', 'btn g sm', isNew ? 'إضافة الموظف' : 'حفظ'); sv.type = 'button'; acts.appendChild(sv);
@@ -1107,8 +1107,8 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     var it = avgItems(x.forms), wrap = el('div');
     var top = el('div'); top.style.cssText = 'display:flex;gap:30px;align-items:flex-end;margin-bottom:12px';
     var b1 = el('div'); b1.appendChild(el('div', null, 'نتيجة الربع من 100')); b1.appendChild(el('div', 'big2', fmt(qScore(it, x.late)))); top.appendChild(b1); wrap.appendChild(top);
-    wrap.appendChild(kvBox([['نسبة الجدارات (80٪ من نتيجة الربع)', it ? Math.round(compPct(it)) + '٪' : '—'], ['ساعات التأخير غير المبرر', String(x.late || 0)], ['درجة الانضباط (من 10) — كل ساعة −0.15', fmt(lateScore(+x.late || 0))], ['عدد المقيّمين', String(x.forms.length)]]));
-    var head = ['الجدارة', 'المتوسط'], evs = full ? x.forms : [];
+    wrap.appendChild(kvBox([['نسبة الجدارات (80٪ من نتيجة الربع)', it ? Math.round(compPct(it)) + '٪' : '—'], ['ساعات التأخير غير المبرر', String(x.late || 0)], ['درجة الانضباط (من 10) — كل ساعة −0.15', fmt(lateScore(+x.late || 0))], ['المقيّم', x.forms.length ? 'مدير الموارد البشرية' : 'لم يُقيَّم بعد']]));
+    var head = ['الجدارة', 'الدرجة (من 5)'], evs = [];
     evs.forEach(function (f) { head.push(f.evName || 'مقيّم'); });
     var rows = []; S.d.items.forEach(function (t, i) { if (!it || it[i] == null) return; var r = [(i + 1) + '. ' + t, r1(it[i])]; evs.forEach(function (f) { r.push(f.scores[i] == null ? '—' : f.scores[i]); }); rows.push(r); });
     var tt = table(head, rows); tt.style.marginTop = '12px'; wrap.appendChild(tt);
@@ -1122,9 +1122,9 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     var top = el('div'); top.style.cssText = 'display:flex;gap:30px;align-items:flex-end;margin-bottom:12px';
     var b1 = el('div'); b1.appendChild(el('div', null, 'المجموع السنوي من 100')); b1.appendChild(el('div', 'big2', fmt(a.total) + (a.total != null ? '  ' + g[0] : ''))); top.appendChild(b1); wrap.appendChild(top);
     wrap.appendChild(kvBox([['تنفيذ الخطة التشغيلية (من 30)' + (full && A.planBy ? ' — أدخلها ' + A.planBy : ''), fmt(a.plan)], ['الجدارات بأوزانها (من 40)', fmt(a.comp)], ['التأخير (من 10) — ' + r1(a.lateH) + ' ساعة غير مبررة', fmt(a.late)], ['الغياب بدون عذر (من 20) — ' + a.absD + ' يوم', fmt(a.abs)], ['المجموع (من 100)', fmt(a.total)], ['التقدير', g[0]]]));
-    var qrows = [1, 2, 3, 4].map(function (q) { var x = A.quarters[q] || { forms: [], late: 0 }, it = avgItems(x.forms); return [QN[q], it ? Math.round(compPct(it)) + '٪' : '—', String(x.late || 0), it ? fmt(qScore(it, x.late)) : '—', String(x.forms.length)]; });
+    var qrows = [1, 2, 3, 4].map(function (q) { var x = A.quarters[q] || { forms: [], late: 0 }, it = avgItems(x.forms); return [QN[q], it ? Math.round(compPct(it)) + '٪' : '—', String(x.late || 0), it ? fmt(qScore(it, x.late)) : '—', x.forms.length ? 'تم' : '—']; });
     wrap.appendChild(el('h3', null, 'نتائج الأرباع')).style.cssText = 'font:700 15px TD,serif;color:#6E4A1F;margin:14px 0 6px';
-    wrap.appendChild(table(['الربع', 'نسبة الجدارات', 'ساعات التأخير', 'نتيجة الربع', 'عدد المقيّمين'], qrows));
+    wrap.appendChild(table(['الربع', 'نسبة الجدارات', 'ساعات التأخير', 'نتيجة الربع', 'التقييم'], qrows));
     var qi = [1, 2, 3, 4].map(function (q) { return A.quarters[q] ? avgItems(A.quarters[q].forms) : null; }).filter(Boolean), crow = [];
     W.forEach(function (w, i) { if (!w) return; var s = 0, n = 0; qi.forEach(function (it) { if (it[i] != null) { s += it[i]; n++; } }); if (n) crow.push([(i + 1) + '. ' + S.d.items[i], w + '٪', r1(s / n) + ' من 5', r1(w * (s / n) / 5)]); });
     if (crow.length) { wrap.appendChild(el('h3', null, 'الجدارات بأوزانها السنوية')).style.cssText = 'font:700 15px TD,serif;color:#6E4A1F;margin:14px 0 6px'; wrap.appendChild(table(['الجدارة', 'الوزن', 'متوسط السنة', 'الدرجة'], crow)); }
