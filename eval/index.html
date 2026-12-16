@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>منصة أداء — جمعية رتّل</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <meta name="theme-color" content="#24160D">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="منصة أداء">
 <script>try{var t=localStorage.getItem('ratl-eval-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -50,6 +50,7 @@ header .sp{margin-inline-start:auto}
 .astar .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--s,1));transition:transform .75s cubic-bezier(.3,1.6,.4,1);animation:astarGrow .95s cubic-bezier(.25,1.5,.4,1) both;animation-delay:calc(var(--i) * 75ms)}
 .astar .core{transform-box:fill-box;transform-origin:50% 50%;animation:astarCore 3.2s ease-in-out infinite}
 .astar .ring{fill:var(--night);stroke:var(--gold);stroke-width:3}
+.astar .oct{fill:none;stroke:#C49958;stroke-width:3;opacity:.22}
 @keyframes astarGrow{from{transform:scaleY(0)}}
 @keyframes astarIdle{to{transform:rotate(360deg)}}
 @keyframes astarCore{50%{transform:scale(1.35) rotate(45deg)}}
@@ -477,20 +478,23 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
   var S = { me: null, year: '', d: null, view: '', evq: 1, hrq: '1', users: null };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   // ===== الشعار المتحرك: النجمة الإحصائية (٨ أعمدة = جدارات، تتغيّر أطوالها مع اللمس) =====
-  var STAR_C = ['#F0D08A', '#C49958', '#E8C27A', '#A0743F', '#F0D08A', '#C49958', '#DDB76C', '#B98A3E'], STAR_L = [78, 62, 88, 54, 92, 70, 84, 66];
+  var STAR_C = ['#F0D08A', '#C49958', '#E8C27A', '#A0743F', '#F0D08A', '#C49958', '#DDB76C', '#B98A3E'], STAR_L = [70, 56, 78, 50, 80, 62, 74, 58];
   function makeStar(host) {
     var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '-100 -100 200 200'); sv.setAttribute('class', 'astar'); sv.setAttribute('aria-hidden', 'true');
     var spin = document.createElement('span'); spin.className = 'spinw'; spin.appendChild(sv); var idle = sv;
     var bars = [];
+    // خلفية النجمة الثمانية: مربعان متداخلان بخط ذهبي خفيف
+    var oct = document.createElementNS(NS, 'g'); oct.setAttribute('class', 'oct'); [22.5, 67.5].forEach(function (a) { var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -62); r.setAttribute('y', -62); r.setAttribute('width', 124); r.setAttribute('height', 124); r.setAttribute('transform', 'rotate(' + a + ')'); oct.appendChild(r); }); idle.appendChild(oct);
+    // ٨ معيّنات (مثل معيّن رتّل) تطلع من المركز — كل وحدة جدارة
     for (var i = 0; i < 8; i++) {
-      var g = document.createElementNS(NS, 'g'); g.setAttribute('transform', 'rotate(' + (i * 45) + ')');
-      var b = document.createElementNS(NS, 'path'); b.setAttribute('d', 'M-9 -20 L9 -20 L9 -103 L0 -112 L-9 -103 Z'); b.setAttribute('fill', STAR_C[i]); b.setAttribute('class', 'bar');
-      b.style.setProperty('--i', i); b.style.setProperty('--s', STAR_L[i] / 92); g.appendChild(b); idle.appendChild(g); bars.push(b);
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('transform', 'rotate(' + (22.5 + i * 45) + ')');
+      var b = document.createElementNS(NS, 'path'); b.setAttribute('d', 'M0 -18 L24 -52 L0 -98 L-24 -52 Z'); b.setAttribute('fill', STAR_C[i]); b.setAttribute('class', 'bar');
+      b.style.setProperty('--i', i); b.style.setProperty('--s', STAR_L[i] / 80); g.appendChild(b); idle.appendChild(g); bars.push(b);
     }
-    var ring = document.createElementNS(NS, 'circle'); ring.setAttribute('r', 16); ring.setAttribute('class', 'ring'); sv.appendChild(ring);
+    var ring = document.createElementNS(NS, 'circle'); ring.setAttribute('r', 15); ring.setAttribute('class', 'ring'); sv.appendChild(ring);
     var core = document.createElementNS(NS, 'path'); core.setAttribute('d', 'M0-7l7 7-7 7-7-7z'); core.setAttribute('fill', 'var(--gold)'); core.setAttribute('class', 'core'); sv.appendChild(core);
     host.replaceChildren(spin);
-    var turn = 0, shuffle = function () { bars.forEach(function (b) { b.style.setProperty('--s', (0.45 + Math.random() * 0.55).toFixed(3)); }); };
+    var turn = 0, shuffle = function () { bars.forEach(function (b) { b.style.setProperty('--s', (0.6 + Math.random() * 0.4).toFixed(3)); }); };
     host.addEventListener('pointerenter', shuffle);
     var hit = function () { turn += 45; spin.style.transform = 'rotate(' + turn + 'deg)'; shuffle(); };
     host.addEventListener('click', hit); host.setAttribute('role', 'img'); host.setAttribute('aria-label', 'شعار منصة أداء'); host.tabIndex = 0;
