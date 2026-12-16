@@ -202,33 +202,46 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
 @keyframes hs{from{transform:rotate(-90deg) scale(.4);opacity:0}}@keyframes hu{from{transform:translateY(16px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#hi-splash *{animation:none!important}}
 /* الكليشة (الطباعة) */
-#pdoc{display:none;color:#2B2925;background:#fff;font-family:TS,sans-serif}
-#pdoc .lh{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:3px solid #C49958}
-#pdoc .lh img{width:72px;height:auto}
-#pdoc .lh b{display:block;font:700 20px TD,serif;color:#6E4A1F}
-#pdoc .lh span{display:block;font-size:11px;color:#8C8173}
-#pdoc .lh .doc{margin-inline-start:auto;text-align:left;font-size:11px;color:#8C8173}
-#pdoc h2{font:700 24px TD,serif;color:#3B2814;margin:18px 0 4px}
-#pdoc .meta2{font-size:12px;color:#8C8173;margin:0 0 12px}
-#pdoc .dv{display:flex;align-items:center;gap:8px;margin:14px 0}
-#pdoc .dv::before,#pdoc .dv::after{content:"";flex:1;height:1px;background:#C49958}
-#pdoc .dv i{width:8px;height:8px;background:#C49958;transform:rotate(45deg)}
-#pdoc table{width:100%;border-collapse:collapse;min-width:0;background:none}
-#pdoc th{background:#F3EADB;color:#6E4A1F;font:700 11.5px TS,sans-serif;padding:7px;border:1px solid #E7D6BC;position:static}
-#pdoc td{padding:7px;border:1px solid #E7D6BC;font-size:12px;color:#2B2925;text-align:center}
-#pdoc td:first-child,#pdoc th:first-child{text-align:right}
-#pdoc .big2{font:700 44px TD,serif;color:#6E4A1F}
-#pdoc .ft{margin-top:22px;padding-top:8px;border-top:3px solid #C49958;font-size:9.5px;color:#8C8173;text-align:center;line-height:1.7}
-#pdoc .sig{display:flex;justify-content:space-between;margin-top:34px;font-size:12px;color:#3B2814}
-#pdoc .pg{break-after:page;page-break-after:always}
-#pdoc .pg:last-child{break-after:auto;page-break-after:auto}
-#pdoc th{text-align:right}
+#pdoc{display:none}
+.pdoc{color:#2B2925;background:#fff;font-family:TS,sans-serif;direction:rtl}
+.pdoc .lh{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:3px solid #C49958}
+.pdoc .lh img{width:72px;height:auto}
+.pdoc .lh b{display:block;font:700 20px TD,serif;color:#6E4A1F}
+.pdoc .lh span{display:block;font-size:11px;color:#8C8173}
+.pdoc .lh .doc{margin-inline-start:auto;text-align:left;font-size:11px;color:#8C8173}
+.pdoc h2{font:700 24px TD,serif;color:#3B2814;margin:18px 0 4px}
+.pdoc .meta2{font-size:12px;color:#8C8173;margin:0 0 12px}
+.pdoc .dv{display:flex;align-items:center;gap:8px;margin:14px 0}
+.pdoc .dv::before,.pdoc .dv::after{content:"";flex:1;height:1px;background:#C49958}
+.pdoc .dv i{width:8px;height:8px;background:#C49958;transform:rotate(45deg)}
+.pdoc table{width:100%;border-collapse:collapse;min-width:0;background:none}
+.pdoc th{background:#F3EADB;color:#6E4A1F;font:700 11.5px TS,sans-serif;padding:7px;border:1px solid #E7D6BC;position:static}
+.pdoc td{padding:7px;border:1px solid #E7D6BC;font-size:12px;color:#2B2925;text-align:center}
+.pdoc td:first-child,.pdoc th:first-child{text-align:right}
+.pdoc .big2{font:700 44px TD,serif;color:#6E4A1F}
+.pdoc .ft{margin-top:22px;padding-top:8px;border-top:3px solid #C49958;font-size:9.5px;color:#8C8173;text-align:center;line-height:1.7}
+.pdoc .sig{display:flex;justify-content:space-between;margin-top:34px;font-size:12px;color:#3B2814}
+.pdoc .pg{break-after:page;page-break-after:always}
+.pdoc .pg:last-child{break-after:auto;page-break-after:auto}
+.pdoc th{text-align:right}
 /* طباعة */
 .ph{display:none}
+#ptools{display:none}
+body.preview{overflow:hidden}
+body.preview #pdoc{display:block;position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#5b5247;padding:76px 12px 40px}
+body.preview #pdoc .pg{background:#fff;width:794px;max-width:100%;margin:0 auto 18px;padding:34px 38px;box-shadow:0 6px 24px rgba(0,0,0,.35);box-sizing:border-box}
+body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:2147483001;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;background:#24160D;color:#F3EADB;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+#ptools .pt{font:700 15px TS,sans-serif;margin-inline-end:auto}
+#ptools button{height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,234,219,.35);background:transparent;color:#F3EADB;font:700 14px TS,sans-serif;cursor:pointer}
+#ptools button.g{background:#C49958;border-color:#C49958;color:#24160D}
+#ptools button:disabled{opacity:.6}
+@media (max-width:820px){body.preview #pdoc .pg{zoom:.46;padding:30px 34px}body.preview #pdoc{padding-top:120px}}
 @media print{
   @page{size:A4;margin:12mm 14mm}
   body.printing > *:not(#pdoc){display:none!important}
-  body.printing #pdoc{display:block!important}
+  body.printing #pdoc{display:block!important;position:static!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  body.printing #pdoc .pg{width:auto!important;margin:0!important;padding:0!important;box-shadow:none!important;zoom:1!important}
+  #ptools{display:none!important}
   body{background:#fff;color:#2B2925}body::before{display:none}
   header.hd,.bar,.no-print,dialog,h1,.sub,.banner{display:none!important}
   .ph{display:block;font:700 20px TD,serif;color:#6E4A1F;margin:0 0 10px}
@@ -398,6 +411,7 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
       <span class="tot"><b id="dt">—</b>نسبة الجدارات</span>
       <span class="msg" id="dmsg" role="status" style="margin:0"></span>
       <span class="sp"></span>
+      <button class="btn del" id="ddel" type="button" hidden>حذف التقييم</button>
       <button class="btn g" id="dsave" type="submit">حفظ التقييم</button>
     </div>
   </form>
@@ -407,7 +421,8 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
   <div class="dh"><div><h2 id="ntfn">الإشعارات</h2></div><button class="btn sm x" type="button" id="ntfx">إغلاق</button></div>
   <div class="db"><ul class="mlist" id="nlist"></ul></div>
 </dialog>
-<div id="pdoc" aria-hidden="true"></div>
+<div id="ptools" role="toolbar" aria-label="أدوات التقرير"><span class="pt" id="ptt">معاينة التقرير</span><button class="g" id="ppdf" type="button">حفظ PDF / مشاركة</button><button id="pprint" type="button">طباعة</button><button id="pclose" type="button">إغلاق</button></div>
+<div id="pdoc" class="pdoc" aria-hidden="true"></div>
 
 <dialog id="det" aria-labelledby="detn">
   <div class="dh"><div><h2 id="detn"></h2><p id="detq"></p></div><button class="btn sm x" type="button" id="detx">إغلاق</button></div>
@@ -633,6 +648,7 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
     var box = $('items'); box.replaceChildren();
     S.d.items.forEach(function (it, i) { if (S.d.myItems && S.d.myItems.indexOf(i) < 0) return; box.appendChild(segRow('s' + i, (i + 1) + '. ' + it, f ? f.scores[i] : null, W[i] ? 'وزنه السنوي ' + W[i] + '٪' : 'ربعي فقط')); });
     $('notes').value = f ? f.notes : ''; $('dmeta').textContent = f ? 'آخر حفظ: ' + f.at : ''; $('dmsg').textContent = '';
+    var dd = $('ddel'); dd.hidden = !f; dd.dataset.arm = ''; dd.textContent = 'حذف التقييم'; dd.disabled = false;
     calc(); $('dlg').showModal(); $('dlg').querySelector('.db').scrollTop = 0;
   }
   function mineIdx(i) { return !S.d.myItems || S.d.myItems.indexOf(i) >= 0; }
@@ -645,6 +661,20 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
   }
   $('ef').addEventListener('change', function (e) { var fs = e.target.closest('.it'); if (fs) fs.classList.remove('miss'); calc(); });
   $('dx').onclick = function () { $('dlg').close(); };
+  // الضغط على درجة مختارة يشيلها
+  $('ef').addEventListener('pointerdown', function (e) { var l = e.target.closest('.seg label'); if (l) { var i = l.querySelector('input'); i.dataset.was = i.checked ? '1' : ''; } });
+  $('ef').addEventListener('click', function (e) { var l = e.target.closest('.seg label'); if (!l) return; var i = l.querySelector('input'); if (i.dataset.was === '1') { e.preventDefault(); i.checked = false; i.dataset.was = ''; calc(); } });
+  $('ddel').onclick = function () {
+    var b = $('ddel');
+    if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = 'تأكيد الحذف'; setTimeout(function () { if (b.dataset.arm) { b.dataset.arm = ''; b.textContent = 'حذف التقييم'; } }, 5000); return; }
+    b.disabled = true; say($('dmsg'), 'جاري الحذف…', true);
+    api({ type: 'del_q', year: S.year, q: CUR.q, emp: CUR.e.id }).then(function (r) {
+      b.disabled = false; b.dataset.arm = ''; b.textContent = 'حذف التقييم'; if (!r.ok) return say($('dmsg'), err(r));
+      S.d.myForms = (S.d.myForms || []).filter(function (x) { return !(x.emp === CUR.e.id && x.q === CUR.q); });
+      if (S.d.all) S.d.all.forms = S.d.all.forms.filter(function (x) { return !(x.emp === CUR.e.id && x.q === CUR.q && x.ev === S.me.id); });
+      $('dlg').close(); drawEval(); say($('gmsg'), 'انحذف تقييمك لـ ' + CUR.e.name + ' — ' + QN[CUR.q], true);
+    }).catch(function () { b.disabled = false; say($('dmsg'), 'تعذّر الاتصال. جرّب مرة ثانية.'); });
+  };
   $('ef').onsubmit = function (ev) {
     ev.preventDefault();
     var v = vals(), miss = [];
@@ -919,16 +949,23 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
   function drawEoqStrip() {
     var box = $('eoqstrip'); box.replaceChildren(); var w = (S.d && S.d.eoqWinners) || {};
     Object.keys(w).sort().reverse().slice(0, 1).forEach(function (q) {
-      var c = el('div', 'eoq'); c.appendChild(el('span', 'st8')); var t = el('div'); t.appendChild(el('small', null, 'موظف ' + QN[q] + ' ' + S.year)); t.appendChild(el('b', null, w[q].name)); if (w[q].title) t.appendChild(el('small', null, w[q].title)); c.appendChild(t); box.appendChild(c);
+      var c = el('div', 'eoq'); c.appendChild(el('span', 'st8')); var t = el('div'); t.appendChild(el('small', null, 'موظف ' + QN[q] + ' ' + S.year)); t.appendChild(el('b', null, w[q].name)); if (w[q].title) t.appendChild(el('small', null, w[q].title)); c.appendChild(t);
+      if (S.me && S.me.role === 'hr') { var hb = el('button', 'btn sm', 'إخفاء من الرئيسية'); hb.type = 'button'; hb.style.marginInlineStart = 'auto'; hb.onclick = function () { eoqHide(+q, true, hb); }; c.appendChild(hb); }
+      box.appendChild(c);
     });
   }
   S.eoq = 1;
+  function eoqHide(q, hide, b) {
+    if (b) b.disabled = true;
+    api({ type: 'eoq_hide', year: S.year, q: q, hide: hide }).then(function (r) { if (!r.ok) { if (b) b.disabled = false; return say($('gmsg'), err(r)); } S.d = r; S.me = r.me; frame(); say($('gmsg'), hide ? 'انشال موظف الربع من الصفحة الرئيسية ✓' : 'رجع موظف الربع للصفحة الرئيسية ✓', true); }).catch(function () { if (b) b.disabled = false; say($('gmsg'), 'تعذّر الاتصال.'); });
+  }
   function drawEoq() {
     var A = S.d.eoqAdmin, q = S.eoq, st = A.quarters[q], box = $('eoqcard'); box.replaceChildren();
     segBtns($('eoqq'), q, [[1, 'الربع الأول'], [2, 'الربع الثاني'], [3, 'الربع الثالث'], [4, 'الربع الرابع']], function (v) { S.eoq = v; drawEoq(); });
     if (!st.rank.length) { box.appendChild(el('p', 'empty', 'ما فيه نتائج لهذا الربع للحين. الترشيح يظهر أول ما تتسلّم التقييمات.')); return; }
     var pick = st.rank.filter(function (r) { return r.id === st.pick; })[0] || { id: st.pick, name: '', score: null };
-    box.appendChild(el('p', 'sub', st.winner ? 'تم الاعتماد — الاسم ظاهر لكل الموظفين في المنصة.' : (st.fixed ? 'المرشّح الحالي' : 'المرشّح تلقائيًا: صاحب أعلى نتيجة في الربع')));
+    box.appendChild(el('p', 'sub', st.winner ? (st.hidden ? 'تم الاعتماد — لكن الاسم مخفي من الصفحة الرئيسية.' : 'تم الاعتماد — الاسم ظاهر لكل الموظفين في المنصة.') : (st.fixed ? 'المرشّح الحالي' : 'المرشّح تلقائيًا: صاحب أعلى نتيجة في الربع')));
+    if (S.me.role === 'hr' && (st.winner || st.hidden)) { var hz = el('button', 'btn sm', st.hidden ? 'إظهاره في الصفحة الرئيسية' : 'إخفاؤه من الصفحة الرئيسية'); hz.type = 'button'; hz.style.marginTop = '8px'; hz.onclick = function () { eoqHide(q, !st.hidden, hz); }; box.appendChild(hz); }
     var cd = el('div', 'cand'); cd.style.marginTop = '8px'; cd.appendChild(el('span', 'st8')).style.cssText = 'width:54px;height:54px;background:var(--gold);clip-path:polygon(50% 0,63% 21%,85% 15%,79% 37%,100% 50%,79% 63%,85% 85%,63% 79%,50% 100%,37% 79%,15% 85%,21% 63%,0 50%,21% 37%,15% 15%,37% 21%)';
     var nm = el('div'); nm.appendChild(el('div', 'nm', pick.name)); nm.appendChild(el('div', 'sub', (pick.title ? pick.title + ' · ' : '') + (pick.score != null ? 'نتيجة الربع ' + fmt(pick.score) : ''))); cd.appendChild(nm); box.appendChild(cd);
     var vs = el('div', 'votes');
@@ -1012,13 +1049,57 @@ h3.ds{margin:24px 0 6px;font:700 19px TD,serif;color:var(--gold)}
     P.appendChild(el('div', 'ft', 'جمعية رتّل لتحفيظ القرآن الكريم بمنطقة نجران · مسجّلة برقم 3609 · هاتف 0175222026 · جوال 0557278884 · ص.ب 865 الرمز البريدي 66251 نجران · www.qurannajran.org.sa · info@qurannajran.org.sa'));
     return P;
   }
+  // التقرير يفتح معاينة: على الجوال «حفظ PDF / مشاركة» (منها تطبع أو ترسل)، وعلى الكمبيوتر تنفتح الطباعة مباشرة
+  var PDOC_NAME = 'تقرير';
+  var TOUCH = window.matchMedia && (matchMedia('(pointer:coarse)').matches || matchMedia('(display-mode: standalone)').matches);
   function printPages(pages) {
     var P = $('pdoc'); P.replaceChildren(); pages.forEach(function (pg) { P.appendChild(lhPage(pg)); });
+    PDOC_NAME = (pages[0] && pages[0].title ? pages[0].title : 'تقرير') + (pages.length > 1 ? ' (' + pages.length + ' صفحات)' : '');
+    $('ptt').textContent = pages.length > 1 ? 'معاينة التقرير — ' + pages.length + ' صفحات' : 'معاينة التقرير';
+    document.body.classList.add('preview'); P.scrollTop = 0; P.setAttribute('aria-hidden', 'false');
+    if (!TOUCH) setTimeout(doPrint, 250);
+  }
+  function closePreview() { document.body.classList.remove('preview', 'printing', 'pdfing'); $('pdoc').setAttribute('aria-hidden', 'true'); $('pdoc').replaceChildren(); }
+  function doPrint() {
     document.body.classList.add('printing');
     var done = function () { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
-    setTimeout(function () { window.print(); setTimeout(done, 1500); }, 200);
+    try { window.print(); } catch (e) { done(); }
   }
+  function loadJs(src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+  function loadPdfLibs() {
+    return Promise.all([window.html2canvas ? 0 : loadJs('vendor/html2canvas.min.js'), window.jspdf ? 0 : loadJs('vendor/jspdf.umd.min.js')]);
+  }
+  function makePdf() {
+    var b = $('ppdf'), t0 = b.textContent; b.disabled = true; b.textContent = 'جاري تجهيز الملف…';
+    var host = null, fin = function () { if (host) host.remove(); b.disabled = false; b.textContent = t0; };
+    var fname = PDOC_NAME.replace(/[\\/:*?"<>|]/g, '-') + '.pdf', pages = [].slice.call($('pdoc').querySelectorAll('.pg')), doc;
+    return (document.fonts ? document.fonts.ready : Promise.resolve()).then(loadPdfLibs).then(function () {
+      // نسخة بحجم A4 خلف المعاينة، تنصوّر صفحة صفحة
+      host = document.createElement('div'); host.className = 'pdoc'; host.setAttribute('aria-hidden', 'true');
+      host.style.cssText = 'position:fixed;top:0;left:0;width:794px;z-index:-1;background:#fff;pointer-events:none';
+      document.body.appendChild(host);
+      doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      var M = 6, AW = 210 - 2 * M, AH = 297 - 2 * M;
+      return pages.reduce(function (pr, pg, i) {
+        return pr.then(function () {
+          host.replaceChildren(); var c = pg.cloneNode(true); c.style.cssText = 'width:794px;padding:34px 38px;box-sizing:border-box;margin:0;box-shadow:none;zoom:1;background:#fff'; host.appendChild(c);
+          return window.html2canvas(c, { scale: 2, backgroundColor: '#ffffff', useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 900, logging: false }).then(function (cv) {
+            if (i) doc.addPage('a4', 'portrait');
+            var r = Math.min(AW / cv.width, AH / cv.height), w = cv.width * r, h = cv.height * r;
+            doc.addImage(cv.toDataURL('image/jpeg', 0.85), 'JPEG', (210 - w) / 2, M, w, h);
+          });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      var blob = doc.output('blob'); fin(); var file = null; try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: PDOC_NAME }).catch(function () {});
+      var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    }).catch(function (er) { try { console.log('pdf err', er && (er.stack || er)); } catch (e) {} fin(); b.textContent = 'تعذّر — جرّب مرة ثانية'; setTimeout(function () { b.textContent = t0; }, 2500); });
+  }
+  $('ppdf').onclick = makePdf; $('pprint').onclick = doPrint; $('pclose').onclick = closePreview;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('preview')) closePreview(); });
   function printDoc(title, sub, body, sig) { printPages([{ title: title, sub: sub, body: body, sig: sig }]); }
   function kvBox(pairs) { var t = el('table'), tb = el('tbody'); pairs.forEach(function (p) { var tr = el('tr'); var a = el('th', null, p[0]); a.style.width = '55%'; tr.appendChild(a); tr.appendChild(el('td', null, p[1])); tb.appendChild(tr); }); t.appendChild(tb); return t; }
   // تقرير ربعي مفصل لموظف (full = يشمل أسماء المقيّمين وملاحظاتهم؛ للموارد البشرية)
