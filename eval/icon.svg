@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A2F1D"/><stop offset="1" stop-color="#1E120A"/></linearGradient>
-    <linearGradient id="gd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8A5E2C"/><stop offset=".5" stop-color="#C49958"/><stop offset="1" stop-color="#F3D58F"/></linearGradient>
-    <mask id="cut"><rect width="512" height="512" fill="#fff"/>
-      <rect x="160" y="290" width="48" height="120" rx="8" fill="#000"/>
-      <rect x="232" y="236" width="48" height="174" rx="8" fill="#000"/>
-      <rect x="304" y="182" width="48" height="228" rx="8" fill="#000"/>
-      <rect x="311" y="118" width="34" height="34" rx="3" transform="rotate(45 328 135)" fill="#000"/>
-    </mask>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <polygon mask="url(#cut)" points="256,36 319,104 412,100 408,193 476,256 408,319 412,412 319,408 256,476 193,408 100,412 104,319 36,256 104,193 100,100 193,104" fill="url(#gd)" stroke="url(#gd)" stroke-width="10" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -128 256 256"><rect x="-128" y="-128" width="256" height="256" rx="56" fill="#2A1B10"/><path transform="rotate(0) scale(1.0)" d="M-9 -20 L9 -20 L9 -89 L0 -98 L-9 -89 Z" fill="#F0D08A"/><path transform="rotate(45) scale(1.0)" d="M-9 -20 L9 -20 L9 -73 L0 -82 L-9 -73 Z" fill="#C49958"/><path transform="rotate(90) scale(1.0)" d="M-9 -20 L9 -20 L9 -99 L0 -108 L-9 -99 Z" fill="#E8C27A"/><path transform="rotate(135) scale(1.0)" d="M-9 -20 L9 -20 L9 -65 L0 -74 L-9 -65 Z" fill="#A0743F"/><path transform="rotate(180) scale(1.0)" d="M-9 -20 L9 -20 L9 -103 L0 -112 L-9 -103 Z" fill="#F0D08A"/><path transform="rotate(225) scale(1.0)" d="M-9 -20 L9 -20 L9 -81 L0 -90 L-9 -81 Z" fill="#C49958"/><path transform="rotate(270) scale(1.0)" d="M-9 -20 L9 -20 L9 -95 L0 -104 L-9 -95 Z" fill="#DDB76C"/><path transform="rotate(315) scale(1.0)" d="M-9 -20 L9 -20 L9 -77 L0 -86 L-9 -77 Z" fill="#B98A3E"/><circle r="16.0" fill="#2A1B10" stroke="#E8C27A" stroke-width="3.0"/><path transform="scale(1.0)" d="M0-7l7 7-7 7-7-7z" fill="#E8C27A"/></svg>
