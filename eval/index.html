@@ -1097,21 +1097,27 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
   // ===== الإشعارات =====
   function seenKey() { return 'ratl-eval-seen-' + (S.me ? S.me.id : ''); }
   function lastSeen() { try { return +localStorage.getItem(seenKey()) || 0; } catch (e) { return 0; } }
+  // الجرس: إشعارات عبدالكريم + تنبيهات شخصية (تقييم جديد، اعتراض، رد)
+  function bellItems() { var a = ((S.d && S.d.msgs) || []).concat((S.d && S.d.events) || []); return a.sort(function (x, y) { return y.at - x.at; }); }
   function drawBell() {
-    var ms = (S.d && S.d.msgs) || [], ls = lastSeen(), n = ms.filter(function (m) { return m.at > ls; }).length;
+    var ms = bellItems(), ls = lastSeen(), n = ms.filter(function (m) { return m.at > ls; }).length;
     $('bdot').hidden = !n; $('bdot').textContent = n > 9 ? '9+' : String(n);
     $('bell').setAttribute('aria-label', 'الإشعارات' + (n ? ' (' + n + ' جديد)' : ''));
     if (n && 'Notification' in window && Notification.permission === 'granted') {
       var nk = 'ratl-eval-notified-' + S.me.id, done = 0; try { done = +localStorage.getItem(nk) || 0; } catch (e) {}
-      ms.filter(function (m) { return m.at > Math.max(ls, done); }).slice(0, 3).forEach(function (m) { try { new Notification('منصة أداء — رتّل', { body: m.text, icon: 'icon-192.png', tag: m.id }); } catch (e) {} });
+      ms.filter(function (m) { return m.at > Math.max(ls, done); }).slice(0, 3).forEach(function (m) { try { new Notification('منصة أداء — رتّل', { body: m.text, icon: 'icon-192.png', tag: String(m.id) }); } catch (e) {} });
       try { localStorage.setItem(nk, String(ms[0].at)); } catch (e) {}
     }
   }
   function fmtTime(t) { try { return new Intl.DateTimeFormat('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(t)); } catch (e) { return new Date(t).toLocaleString(); } }
   $('bell').onclick = function () {
-    var ms = (S.d && S.d.msgs) || [], ls = lastSeen(), ul = $('nlist'); ul.replaceChildren();
+    var ms = bellItems(), ls = lastSeen(), ul = $('nlist'); ul.replaceChildren();
     if (!ms.length) ul.appendChild(el('li', null, 'ما فيه إشعارات.'));
-    ms.forEach(function (m) { var li = el('li', m.at > ls ? 'new' : null, m.text); li.appendChild(el('small', null, fmtTime(m.at) + ' — ' + m.by)); ul.appendChild(li); });
+    ms.forEach(function (m) {
+      var li = el('li', m.at > ls ? 'new' : null, m.text); li.appendChild(el('small', null, fmtTime(m.at) + (m.by ? ' — ' + m.by : '')));
+      if (m.go) { li.style.cursor = 'pointer'; li.tabIndex = 0; li.setAttribute('role', 'button'); li.onclick = li.onkeydown = function (ev) { if (ev.type === 'keydown' && ev.key !== 'Enter') return; $('ntf').close(); if (m.q) S.evq = m.q; var tb = document.querySelector('#tabs button[data-v="' + m.go + '"]'); if (tb) tb.click(); }; }
+      ul.appendChild(li);
+    });
     if (ms.length) try { localStorage.setItem(seenKey(), String(ms[0].at)); } catch (e) {}
     $('ntf').showModal(); drawBell();
   };
@@ -1120,7 +1126,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
   // تحديث الإشعارات والشريط كل دقيقتين والمنصة مفتوحة
   setInterval(function () {
     if (!tok() || $('main').hidden || document.hidden) return;
-    api({ type: 'ping' }).then(function (r) { if (!r.ok || !S.d) return; S.d.msgs = r.msgs; S.d.ticker = r.ticker; drawTicker(); drawBell(); }).catch(function () {});
+    api({ type: 'ping', year: S.year }).then(function (r) { if (!r.ok || !S.d) return; S.d.msgs = r.msgs; S.d.ticker = r.ticker; if (r.events) S.d.events = r.events; drawTicker(); drawBell(); }).catch(function () {});
   }, 120000);
 
   // ===== موظف الربع =====
