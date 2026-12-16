@@ -588,7 +588,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
       var big = el('div'); big.style.cssText = 'display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:10px 0 16px';
       if (a.total != null) { big.appendChild(el('span', 'tot', fmt(a.total))); var gg = el('span', 'grade ' + g[1], g[0]); gg.style.marginBottom = '12px'; big.appendChild(gg); } else big.appendChild(el('p', 'sub', 'المجموع يظهر بعد ما تكتمل درجة تنفيذ الخطة التشغيلية والجدارات.')); c.appendChild(big);
       var kv = el('div', 'kv');
-      [['تنفيذ الخطة التشغيلية (من 30)', fmt(a.plan)], ['الجدارات (من 40)', fmt(a.comp)], ['الانضباط في الدوام (من 10) · ' + r1(a.lateH) + ' ساعة تأخير', a.late == null ? '—' : String(r2(a.late))], ['الغياب بدون عذر (من 20) · ' + a.absD + ' يوم', fmt(a.abs)]].forEach(function (p) { kv.appendChild(el('span', null, p[0])); kv.appendChild(el('span', null, p[1])); });
+      [['تنفيذ الخطة التشغيلية (من 30)', fmt(a.plan)], ['الجدارات (من 40)', fmt(a.comp)], ['الانضباط في الدوام', String(r2(a.late)) + ' من 10'], ['الغياب بدون عذر (من 20) · ' + a.absD + ' يوم', fmt(a.abs)]].forEach(function (p) { kv.appendChild(el('span', null, p[0])); kv.appendChild(el('span', null, p[1])); });
       c.appendChild(kv); box.appendChild(c);
     }
     var grid = el('div', 'res');
@@ -601,7 +601,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
       big.appendChild(ring); var lb = el('div'); lb.appendChild(el('b', null, 'نتيجة الربع من 100')); lb.appendChild(el('div', null, it ? 'الجدارات 80٪ + الانضباط 20٪' : 'ما انقيّمت في هذا الربع')).style.cssText = 'font-size:13px;opacity:.7'; big.appendChild(lb); c.appendChild(big);
       var kv = el('div', 'kv');
       kv.appendChild(el('span', null, 'نسبة الجدارات')); kv.appendChild(el('span', null, it ? Math.round(pct) + '٪' : '—'));
-      kv.appendChild(el('span', null, 'ساعات التأخير غير المبرر')); kv.appendChild(el('span', x.late ? 'neg' : null, x.late ? x.late + ' ساعة — يُخصم ' + r2(0.15 * x.late) + '، الانضباط ' + r2(lateScore(x.late)) + ' من 10' : '0'));
+      kv.appendChild(el('span', null, 'الانضباط في الدوام')); kv.appendChild(el('span', x.late ? 'neg' : null, r2(lateScore(+x.late || 0)) + ' من 10'));
       c.appendChild(kv);
       if (it) {
         var dt = el('details'); dt.appendChild(el('summary', null, 'تفاصيل الجدارات'));
@@ -1256,7 +1256,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     var it = avgItems(x.forms), wrap = el('div');
     var top = el('div'); top.style.cssText = 'display:flex;gap:30px;align-items:flex-end;margin-bottom:12px';
     var b1 = el('div'); b1.appendChild(el('div', null, 'نتيجة الربع من 100')); b1.appendChild(el('div', 'big2', fmt(qScore(it, x.late)))); top.appendChild(b1); wrap.appendChild(top);
-    wrap.appendChild(kvBox([['نسبة الجدارات (80٪ من نتيجة الربع)', it ? Math.round(compPct(it)) + '٪' : '—'], ['ساعات التأخير غير المبرر', String(x.late || 0)], ['درجة الانضباط (من 10) — كل ساعة −0.15', String(r2(lateScore(+x.late || 0)))], ['عدد المقيّمين', String(x.forms.length)]]));
+    wrap.appendChild(kvBox([['نسبة الجدارات (80٪ من نتيجة الربع)', it ? Math.round(compPct(it)) + '٪' : '—']].concat(full ? [['ساعات التأخير غير المبرر', String(x.late || 0)], ['درجة الانضباط (من 10) — كل ساعة −0.15', String(r2(lateScore(+x.late || 0)))], ['عدد المقيّمين', String(x.forms.length)]] : [['الانضباط في الدوام', String(r2(lateScore(+x.late || 0))) + ' من 10']])));
     var head = ['الجدارة', 'المتوسط'], evs = full ? x.forms : [];
     evs.forEach(function (f) { head.push(f.evName || 'مقيّم'); });
     var rows = []; S.d.items.forEach(function (t, i) { if (!it || it[i] == null) return; var r = [(i + 1) + '. ' + t, r1(it[i])]; evs.forEach(function (f) { r.push(f.scores[i] == null ? '—' : f.scores[i]); }); rows.push(r); });
@@ -1270,14 +1270,14 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     var a = annual(A.quarters, A.plan, A.absDays), g = grade(a.total), wrap = el('div');
     var top = el('div'); top.style.cssText = 'display:flex;gap:30px;align-items:flex-end;margin-bottom:12px';
     var b1 = el('div'); b1.appendChild(el('div', null, 'المجموع السنوي من 100')); b1.appendChild(el('div', 'big2', fmt(a.total) + (a.total != null ? '  ' + g[0] : ''))); top.appendChild(b1); wrap.appendChild(top);
-    wrap.appendChild(kvBox([['تنفيذ الخطة التشغيلية (من 30)' + (full && A.planBy ? ' — أدخلها ' + A.planBy : ''), fmt(a.plan)], ['الجدارات بأوزانها (من 40)', fmt(a.comp)], ['التأخير (من 10) — ' + r1(a.lateH) + ' ساعة غير مبررة', String(r2(a.late))], ['الغياب بدون عذر (من 20) — ' + a.absD + ' يوم', fmt(a.abs)], ['المجموع (من 100)', fmt(a.total)], ['التقدير', g[0]]]));
-    var qrows = [1, 2, 3, 4].map(function (q) { var x = A.quarters[q] || { forms: [], late: 0 }, it = avgItems(x.forms); return [QN[q], it ? Math.round(compPct(it)) + '٪' : '—', String(x.late || 0), it ? fmt(qScore(it, x.late)) : '—', x.forms.length ? 'تم' : '—']; });
+    wrap.appendChild(kvBox([['تنفيذ الخطة التشغيلية (من 30)' + (full && A.planBy ? ' — أدخلها ' + A.planBy : ''), fmt(a.plan)], ['الجدارات بأوزانها (من 40)', fmt(a.comp)], [full ? 'التأخير (من 10) — ' + r1(a.lateH) + ' ساعة غير مبررة' : 'الانضباط في الدوام (من 10)', String(r2(a.late))], ['الغياب بدون عذر (من 20) — ' + a.absD + ' يوم', fmt(a.abs)], ['المجموع (من 100)', fmt(a.total)], ['التقدير', g[0]]]));
+    var qrows = [1, 2, 3, 4].map(function (q) { var x = A.quarters[q] || { forms: [], late: 0 }, it = avgItems(x.forms); return [QN[q], it ? Math.round(compPct(it)) + '٪' : '—', full ? String(x.late || 0) : String(r2(lateScore(+x.late || 0))), it ? fmt(qScore(it, x.late)) : '—', x.forms.length ? 'تم' : '—']; });
     wrap.appendChild(el('h3', null, 'نتائج الأرباع')).style.cssText = 'font:700 15px TD,serif;color:#6E4A1F;margin:14px 0 6px';
-    wrap.appendChild(table(['الربع', 'نسبة الجدارات', 'ساعات التأخير', 'نتيجة الربع', 'التقييم'], qrows));
+    wrap.appendChild(table(['الربع', 'نسبة الجدارات', full ? 'ساعات التأخير' : 'الانضباط (من 10)', 'نتيجة الربع', 'التقييم'], qrows));
     var qi = [1, 2, 3, 4].map(function (q) { return A.quarters[q] ? avgItems(A.quarters[q].forms) : null; }).filter(Boolean), crow = [];
     W.forEach(function (w, i) { if (!w) return; var s = 0, n = 0; qi.forEach(function (it) { if (it[i] != null) { s += it[i]; n++; } }); if (n) crow.push([(i + 1) + '. ' + S.d.items[i], w + '٪', r1(s / n) + ' من 5', r1(w * (s / n) / 5)]); });
     if (crow.length) { wrap.appendChild(el('h3', null, 'الجدارات بأوزانها السنوية')).style.cssText = 'font:700 15px TD,serif;color:#6E4A1F;margin:14px 0 6px'; wrap.appendChild(table(['الجدارة', 'الوزن', 'متوسط السنة', 'الدرجة'], crow)); }
-    wrap.appendChild(el('p', 'meta2', 'الغياب: إذا كان عدد الغيابات بدون عذر 10 فأكثر فالدرجة صفر، وإذا أقل = ((10 − عدد الغيابات) ÷ 10) × 20، مع حسم أيام الغياب بدون عذر من الراتب.')).style.marginTop = '10px';
+    if (full) wrap.appendChild(el('p', 'meta2', 'الغياب: إذا كان عدد الغيابات بدون عذر 10 فأكثر فالدرجة صفر، وإذا أقل = ((10 − عدد الغيابات) ÷ 10) × 20، مع حسم أيام الغياب بدون عذر من الراتب.')).style.marginTop = '10px';
     return { title: 'تقرير التقييم السنوي ' + S.year, sub: e.name + (e.title ? ' — ' + e.title : ''), body: wrap, sig: true };
   }
   function printQuarter(e, q, x) { printPages([quarterPage(e, q, x, false)]); }
