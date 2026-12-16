@@ -68,6 +68,7 @@ section.v{margin-top:20px}
 .kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14.5px}
 .kv span:nth-child(even){text-align:left;font-weight:700}
 .kv .neg{color:var(--bad)}
+.kv small.hrs{display:block;font-size:11.5px;font-weight:400;opacity:.65;margin-top:2px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;color:var(--gold);font-size:14px}
 .bars{display:grid;gap:9px;margin-top:10px}
@@ -467,6 +468,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
   function say(n, t, ok) { n.textContent = t; n.className = 'msg ' + (ok ? 'ok' : 'bad'); }
   function r1(n) { return Math.round(n * 10) / 10; }
   function r2(n) { return Math.round(n * 100) / 100; }
+  function hrsTxt(h) { h = r2(+h); return h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : (h >= 3 && h <= 10 && h === Math.round(h)) ? h + ' ساعات' : h + ' ساعة'; }
   function fmt(n) { return n == null ? '—' : String(r1(n)); }
   var ERR = { old: 'كلمة المرور الحالية غير صحيحة.', weak: 'كلمة المرور لازم تكون 8 خانات أو أكثر.', taken: 'اسم المستخدم مستخدم لحساب ثاني.', username: 'اسم المستخدم: حروف إنقليزية وأرقام و . _ - فقط (3 خانات أو أكثر).', self: 'ما تقدر تحذف حسابك.', forbidden: 'ما عندك صلاحية لهذا.', incomplete: 'فيه بنود ناقصة.', input: 'فيه قيمة غير صحيحة.', session: 'انتهت الجلسة، سجّل دخولك من جديد.', reason: 'لازم تكتب المبرر لكل بند تعترض عليه.', done: 'هذا التقييم تمت مراجعته من قبل. حدّث الصفحة.', file: 'الملف لازم يكون صورة أو PDF وحجمه أقل من 4 ميقا.' };
   function err(r) { if (r && r.err === 'session') { clearTok(); location.reload(); } return ERR[r && r.err] || 'صار خطأ، جرّب مرة ثانية.'; }
@@ -588,7 +590,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
       var big = el('div'); big.style.cssText = 'display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:10px 0 16px';
       if (a.total != null) { big.appendChild(el('span', 'tot', fmt(a.total))); var gg = el('span', 'grade ' + g[1], g[0]); gg.style.marginBottom = '12px'; big.appendChild(gg); } else big.appendChild(el('p', 'sub', 'المجموع يظهر بعد ما تكتمل درجة تنفيذ الخطة التشغيلية والجدارات.')); c.appendChild(big);
       var kv = el('div', 'kv');
-      [['تنفيذ الخطة التشغيلية (من 30)', fmt(a.plan)], ['الجدارات (من 40)', fmt(a.comp)], ['الانضباط في الدوام', String(r2(a.late)) + ' من 10'], ['الغياب بدون عذر (من 20) · ' + a.absD + ' يوم', fmt(a.abs)]].forEach(function (p) { kv.appendChild(el('span', null, p[0])); kv.appendChild(el('span', null, p[1])); });
+      [['تنفيذ الخطة التشغيلية (من 30)', fmt(a.plan)], ['الجدارات (من 40)', fmt(a.comp)], ['الانضباط في الدوام', String(r2(a.late)) + ' من 10', a.lateH ? hrsTxt(a.lateH) + ' تأخير في السنة' : ''], ['الغياب بدون عذر (من 20) · ' + a.absD + ' يوم', fmt(a.abs)]].forEach(function (p) { kv.appendChild(el('span', null, p[0])); var vs = el('span', null, p[1]); if (p[2]) vs.appendChild(el('small', 'hrs', p[2])); kv.appendChild(vs); });
       c.appendChild(kv); box.appendChild(c);
     }
     var grid = el('div', 'res');
@@ -601,7 +603,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
       big.appendChild(ring); var lb = el('div'); lb.appendChild(el('b', null, 'نتيجة الربع من 100')); lb.appendChild(el('div', null, it ? 'الجدارات 80٪ + الانضباط 20٪' : 'ما انقيّمت في هذا الربع')).style.cssText = 'font-size:13px;opacity:.7'; big.appendChild(lb); c.appendChild(big);
       var kv = el('div', 'kv');
       kv.appendChild(el('span', null, 'نسبة الجدارات')); kv.appendChild(el('span', null, it ? Math.round(pct) + '٪' : '—'));
-      kv.appendChild(el('span', null, 'الانضباط في الدوام')); kv.appendChild(el('span', x.late ? 'neg' : null, r2(lateScore(+x.late || 0)) + ' من 10'));
+      kv.appendChild(el('span', null, 'الانضباط في الدوام')); var lsp = el('span', x.late ? 'neg' : null, r2(lateScore(+x.late || 0)) + ' من 10'); if (x.late) lsp.appendChild(el('small', 'hrs', hrsTxt(x.late) + ' تأخير')); kv.appendChild(lsp);
       c.appendChild(kv);
       if (it) {
         var dt = el('details'); dt.appendChild(el('summary', null, 'تفاصيل الجدارات'));
