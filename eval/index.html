@@ -692,7 +692,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
 
   // ===== الموارد البشرية =====
   function assignedTo(empId) {
-    return (S.d.assign || []).filter(function (u) { if (!u.active || u.id === empId || u.role === 'observer') return false; return u.role === 'hr'; }); // مقيّم واحد: مدير الموارد البشرية
+    return (S.d.assign || []).filter(function (u) { return u.active && u.role === 'hr'; }); // عبدالكريم يقيّم الكل حتى نفسه // مقيّم واحد: مدير الموارد البشرية
   }
   function qData(empId, q) {
     var A = S.d.all, at = null; A.att.forEach(function (x) { if (x.emp === empId && x.q === q) at = x; });
