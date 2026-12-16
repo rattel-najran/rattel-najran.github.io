@@ -839,21 +839,22 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     var setRv = function (r) { x.review = r; var nb = reviewBox(q, x); box.replaceWith(nb); };
     if (rv.status === 'accepted') { box.appendChild(el('h4', null, 'معتمد ✓')); box.appendChild(el('div', 'sub', 'وافقت على تقييمك' + (rv.accAt ? ' بتاريخ ' + rv.accAt : '') + '.')); return box; }
     if (rv.status === 'objected' || rv.status === 'resolved') {
-      box.appendChild(el('h4', null, rv.status === 'objected' ? 'اعتراضك عند المقيّمين' : 'تم الرد على اعتراضك — التقييم معتمد'));
+      box.appendChild(el('h4', null, rv.status === 'objected' ? 'اعتراضك عند مدير الموارد البشرية' : 'تم الرد على اعتراضك — التقييم معتمد'));
       box.appendChild(el('div', 'sub', 'قدّمته ' + rv.objAt + (rv.respAt ? ' · الرد ' + rv.respAt : '')));
       rv.obj.forEach(function (o) {
-        var c = el('div', 'oi'); c.appendChild(el('b', null, (o.i + 1) + '. ' + S.d.items[o.i])); c.appendChild(el('div', 'sub', 'درجتك: ' + o.score + ' من 5 · مبررك: ' + o.reason)); if (o.att && o.att.length) c.appendChild(attLinks(o.att));
+        var c = el('div', 'oi'); c.appendChild(el('b', null, oTitle(o.i))); c.appendChild(el('div', 'sub', (o.i === -1 ? 'المسجّل: ' + hrsTxt(o.score) : 'درجتك: ' + o.score + ' من 5') + ' · مبررك: ' + o.reason)); if (o.att && o.att.length) c.appendChild(attLinks(o.att));
         var ans = o.answers || [];
-        ans.forEach(function (a, k) { c.appendChild(ansLine(a, ans.length > 1 ? 'المقيّم ' + (k + 1) : '')); });
+        ans.forEach(function (a, k) { c.appendChild(ansLine(a, ans.length > 1 ? 'المقيّم ' + (k + 1) : '', o.i === -1)); });
         box.appendChild(c);
       });
       return box;
     }
-    // بانتظار موافقة الموظف
+    // بانتظار موافقة الموظف — الاعتراض متاح على ساعات التأخير غير المبرر فقط
+    var lh = +x.late || 0;
     box.appendChild(el('h4', null, 'اطّلع على تقييمك'));
-    box.appendChild(el('div', 'sub', 'إذا تبيه يعتمد اضغط «موافق». وإذا عندك ملاحظة أو مبرر على بند، اختر «أعترض، ولدي مبررات».'));
-    var acts = el('div', 'acts'), ok = el('button', 'btn g', 'موافق'), ob = el('button', 'btn', 'أعترض، ولدي مبررات'), msg = el('p', 'msg'); ok.type = ob.type = 'button';
-    acts.appendChild(ok); acts.appendChild(ob); box.appendChild(acts); box.appendChild(msg);
+    box.appendChild(el('div', 'sub', lh ? 'إذا تبيه يعتمد اضغط «موافق». وإذا عندك مبرر على ساعات التأخير المسجلة عليك، اختر «أعترض على ساعات التأخير».' : 'إذا تبيه يعتمد اضغط «موافق».'));
+    var acts = el('div', 'acts'), ok = el('button', 'btn g', 'موافق'), ob = el('button', 'btn', 'أعترض على ساعات التأخير'), msg = el('p', 'msg'); ok.type = ob.type = 'button';
+    acts.appendChild(ok); if (lh) acts.appendChild(ob); box.appendChild(acts); box.appendChild(msg);
     ok.onclick = function () {
       if (!ok.dataset.arm) { ok.dataset.arm = '1'; ok.textContent = 'تأكيد الموافقة'; return; }
       ok.disabled = ob.disabled = true;
@@ -861,39 +862,30 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     };
     ob.onclick = function () {
       acts.remove();
-      var low = []; sc.forEach(function (v, i) { if (v != null && v < 5) low.push(i); });
-      if (!low.length) { box.appendChild(el('p', 'sub', 'ما فيه بند ناقص — كل درجاتك 5 من 5.')); box.appendChild(acts); return; }
-      var f = el('div'); f.appendChild(el('p', 'sub', 'هذي البنود اللي نقصت فيها. اختر البند اللي تعترض عليه، واكتب مبررك (إلزامي)، وتقدر ترفق صورة أو PDF.'));
-      var rows = low.map(function (i) {
-        var c = el('div', 'oi'), l = el('label', 'h'), cb = el('input'); cb.type = 'checkbox'; l.appendChild(cb);
-        var tx = el('span'); tx.appendChild(document.createTextNode((i + 1) + '. ' + S.d.items[i] + ' ')); tx.appendChild(el('span', 'sc', '(' + sc[i] + ' من 5)')); l.appendChild(tx); c.appendChild(l);
-        var more = el('div'); more.hidden = true;
-        var ta = el('textarea'); ta.placeholder = 'اكتب مبررك على هذا البند…'; ta.maxLength = 1500; ta.setAttribute('aria-label', 'المبرر — ' + S.d.items[i]); more.appendChild(ta);
-        var fl = el('div', 'fl'), fi = el('input'); fi.type = 'file'; fi.accept = 'image/*,application/pdf'; fi.multiple = true; fl.appendChild(el('span', null, 'مرفق (صورة أو PDF، اختياري):')); fl.appendChild(fi); more.appendChild(fl);
-        c.appendChild(more); cb.onchange = function () { more.hidden = !cb.checked; if (cb.checked) ta.focus(); };
-        f.appendChild(c); return { i: i, cb: cb, ta: ta, fi: fi };
-      });
+      var f = el('div'), c = el('div', 'oi');
+      c.appendChild(el('b', null, 'ساعات التأخير غير المبرر المسجلة عليك: ' + hrsTxt(lh)));
+      var ta = el('textarea'); ta.placeholder = 'اكتب مبررك (إلزامي)…'; ta.maxLength = 1500; ta.setAttribute('aria-label', 'مبرر الاعتراض على ساعات التأخير'); c.appendChild(ta);
+      var fl = el('div', 'fl'), fi = el('input'); fi.type = 'file'; fi.accept = 'image/*,application/pdf'; fi.multiple = true; fl.appendChild(el('span', null, 'مرفق (صورة أو PDF، اختياري):')); fl.appendChild(fi); c.appendChild(fl);
+      f.appendChild(c);
       var a2 = el('div', 'acts'), send = el('button', 'btn g', 'إرسال الاعتراض'), back = el('button', 'btn', 'رجوع'); send.type = back.type = 'button'; a2.appendChild(send); a2.appendChild(back); f.appendChild(a2);
-      box.insertBefore(f, msg);
+      box.insertBefore(f, msg); ta.focus();
       back.onclick = function () { setRv({ status: 'pending' }); };
       send.onclick = function () {
-        var sel = rows.filter(function (r) { return r.cb.checked; });
-        if (!sel.length) return say(msg, 'اختر بند واحد على الأقل.');
-        var miss = sel.filter(function (r) { return !r.ta.value.trim(); }); if (miss.length) { miss[0].ta.focus(); return say(msg, ERR.reason); }
+        if (!ta.value.trim()) { ta.focus(); return say(msg, 'لازم تكتب مبررك.'); }
         send.disabled = back.disabled = true; say(msg, 'جاري الإرسال…', true);
-        sel.reduce(function (pr, r) { return pr.then(function (out) { return upFiles(r.fi.files).then(function (att) { out.push({ i: r.i, reason: r.ta.value.trim(), att: att }); return out; }); }); }, Promise.resolve([]))
-          .then(function (items) { return api({ type: 'rev_object', year: S.year, q: q, items: items }); })
+        upFiles(fi.files).then(function (att) { return api({ type: 'rev_object', year: S.year, q: q, reason: ta.value.trim(), att: att }); })
           .then(function (r) { if (!r.ok) { send.disabled = back.disabled = false; return say(msg, err(r)); } setRv(r.review); })
           .catch(function (e) { send.disabled = back.disabled = false; say(msg, e === 'file' ? ERR.file : 'تعذّر الإرسال. جرّب مرة ثانية.'); });
       };
     };
     return box;
   }
+  function oTitle(i) { return i === -1 ? 'ساعات التأخير غير المبرر' : (i + 1) + '. ' + S.d.items[i]; }
   // سطر رد واحد
-  function ansLine(a, who) {
+  function ansLine(a, who, late) {
     var an = el('div', 'ans'); if (who) an.appendChild(document.createTextNode(who + ': '));
     if (!a) { an.appendChild(el('b', null, 'بانتظار الرد')); return an; }
-    an.appendChild(el('b', a.dec === 'accept' ? 'ok' : 'no', a.dec === 'accept' ? 'مقبول — الدرجة صارت ' + a.to + ' من 5' : 'مرفوض')); if (a.note) an.appendChild(document.createTextNode(' · ' + a.note)); return an;
+    an.appendChild(el('b', a.dec === 'accept' ? 'ok' : 'no', a.dec === 'accept' ? (late ? 'مقبول — صارت الساعات ' + a.to : 'مقبول — الدرجة صارت ' + a.to + ' من 5') : 'مرفوض')); if (a.note) an.appendChild(document.createTextNode(' · ' + a.note)); return an;
   }
   // لوحة متابعة الاعتراضات عند مدير الموارد البشرية (كل بند ومين يرد عليه)
   function drawObjections(q) {
@@ -902,15 +894,15 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
     if (!list.length) return;
     list.sort(function (a, b) { return (a.status === 'objected' ? 0 : 1) - (b.status === 'objected' ? 0 : 1); });
     host.appendChild(el('h2', 'sec', 'الاعتراضات — ' + QN[q]));
-    host.appendChild(el('p', 'sub', 'كل بند يوصل للمقيّم اللي قيّمه، ويرد عليه من تبويب «التقييم».')).style.fontSize = '13.5px';
+    host.appendChild(el('p', 'sub', 'الاعتراض متاح على ساعات التأخير فقط، والرد عليه من تبويب «التقييم».')).style.fontSize = '13.5px';
     list.forEach(function (rv) {
       var e = (S.d.employees || []).filter(function (x) { return x.id === rv.emp; })[0] || { name: rv.emp }, c = el('div', 'card');
       var h = el('div'); h.style.cssText = 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center'; h.appendChild(el('b', null, e.name)); h.appendChild(el('span', 'rst ' + rv.status, rv.status === 'objected' ? 'بانتظار الردود' : 'تم الرد')); c.appendChild(h);
       c.appendChild(el('div', 'sub', 'قدّمه ' + rv.objAt + (rv.respAt ? ' · اكتملت الردود ' + rv.respAt : '')));
       rv.obj.forEach(function (o) {
-        var b = el('div', 'oi'); b.appendChild(el('b', null, (o.i + 1) + '. ' + S.d.items[o.i])); b.appendChild(el('div', 'sub', 'المتوسط: ' + o.score + ' من 5')); b.appendChild(el('div', 'ans', 'مبرر الموظف: ' + o.reason)); if (o.att && o.att.length) b.appendChild(attLinks(o.att));
+        var b = el('div', 'oi'); b.appendChild(el('b', null, oTitle(o.i))); b.appendChild(el('div', 'sub', o.i === -1 ? 'المسجّل: ' + hrsTxt(o.score) : 'المتوسط: ' + o.score + ' من 5')); b.appendChild(el('div', 'ans', 'مبرر الموظف: ' + o.reason)); if (o.att && o.att.length) b.appendChild(attLinks(o.att));
         var rs = rv.resp[o.i] || {};
-        if (rs.dec) b.appendChild(ansLine(rs, '')); else (o.to || []).forEach(function (t) { b.appendChild(ansLine(rs[t] || null, (S.d.evNames || {})[t] || t)); });
+        if (rs.dec) b.appendChild(ansLine(rs, '')); else (o.to || []).forEach(function (t) { b.appendChild(ansLine(rs[t] || null, (S.d.evNames || {})[t] || t, o.i === -1)); });
         c.appendChild(b);
       });
       host.appendChild(c);
@@ -928,8 +920,15 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
       var h = el('div'); h.style.cssText = 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center'; h.appendChild(el('b', null, rv.empName)); h.appendChild(el('span', 'sub', 'قدّمه ' + rv.objAt)); c.appendChild(h);
       var ctl = [];
       rv.obj.forEach(function (o) {
-        var b = el('div', 'oi'); b.appendChild(el('b', null, (o.i + 1) + '. ' + S.d.items[o.i])); b.appendChild(el('div', 'sub', 'درجتك له: ' + (o.my == null ? '—' : o.my) + ' من 5')); b.appendChild(el('div', 'ans', 'مبرر الموظف: ' + o.reason)); if (o.att && o.att.length) b.appendChild(attLinks(o.att));
-        if (o.resp) b.appendChild(ansLine(o.resp, 'ردك'));
+        var late = o.i === -1, b = el('div', 'oi'); b.appendChild(el('b', null, oTitle(o.i))); b.appendChild(el('div', 'sub', late ? 'المسجّل عليه: ' + hrsTxt(o.my || 0) : 'درجتك له: ' + (o.my == null ? '—' : o.my) + ' من 5')); b.appendChild(el('div', 'ans', 'مبرر الموظف: ' + o.reason)); if (o.att && o.att.length) b.appendChild(attLinks(o.att));
+        if (o.resp) b.appendChild(ansLine(o.resp, 'ردك', late));
+        else if (late) {
+          var decL = el('div', 'dec'), nmL = 'd' + rv.emp + 'L', mkL = function (v, t) { var l = el('label'), r = el('input'); r.type = 'radio'; r.name = nmL; r.value = v; l.appendChild(r); l.appendChild(document.createTextNode(' ' + t)); decL.appendChild(l); return r; };
+          var raL = mkL('accept', 'قبول وتعديل الساعات إلى'), hn = el('input'); hn.type = 'number'; hn.min = 0; hn.step = 'any'; hn.max = o.my; hn.value = 0; hn.style.cssText = 'width:90px;height:36px;border-radius:10px;padding:0 10px;background:rgba(var(--sh),.6);color:inherit;border:1px solid rgba(var(--hl),.2);font:inherit'; hn.setAttribute('aria-label', 'الساعات بعد التعديل'); decL.appendChild(hn);
+          var rrL = mkL('reject', 'رفض'); b.appendChild(decL);
+          var ntL = el('textarea'); ntL.placeholder = 'ملاحظتك للموظف (إلزامية عند الرفض)'; ntL.maxLength = 1500; b.appendChild(ntL);
+          ctl.push({ i: -1, ra: raL, rr: rrL, sel: hn, nt: ntL, late: true, max: +o.my || 0 });
+        }
         else if (o.my != null) {
           var dec = el('div', 'dec'), nm = 'd' + rv.emp + o.i, mk = function (v, t) { var l = el('label'), r = el('input'); r.type = 'radio'; r.name = nm; r.value = v; l.appendChild(r); l.appendChild(document.createTextNode(' ' + t)); dec.appendChild(l); return r; };
           var ra = mk('accept', 'قبول وتعديل درجتي إلى'), sel = el('select'); for (var v = o.my + 1; v <= 5; v++) { var op = el('option', null, String(v)); op.value = v; sel.appendChild(op); } sel.value = Math.min(5, o.my + 1); if (o.my < 5) dec.appendChild(sel); else ra.parentNode.remove();
@@ -943,7 +942,7 @@ body.preview #ptools{display:flex;position:fixed;top:0;inset-inline:0;z-index:21
         var m = el('p', 'msg'), sb = el('button', 'btn g', 'إرسال الرد للموظف'); sb.type = 'button'; sb.style.marginTop = '12px'; c.appendChild(sb); c.appendChild(m);
         sb.onclick = function () {
           var resp = {}, bad = '';
-          ctl.forEach(function (k) { var d = k.ra.checked && k.ra.isConnected ? 'accept' : k.rr.checked ? 'reject' : ''; if (!d) bad = bad || 'اختر قبول أو رفض لكل بند.'; if (d === 'reject' && !k.nt.value.trim()) bad = bad || 'اكتب سبب الرفض.'; resp[k.i] = { dec: d, score: +k.sel.value, note: k.nt.value.trim() }; });
+          ctl.forEach(function (k) { var d = k.ra.checked && k.ra.isConnected ? 'accept' : k.rr.checked ? 'reject' : ''; if (!d) bad = bad || 'اختر قبول أو رفض لكل بند.'; if (d === 'accept' && k.late && !(+k.sel.value >= 0 && +k.sel.value < k.max)) bad = bad || 'الساعات الجديدة لازم تكون أقل من ' + k.max + '.'; if (d === 'reject' && !k.nt.value.trim()) bad = bad || 'اكتب سبب الرفض.'; resp[k.i] = { dec: d, score: +k.sel.value, note: k.nt.value.trim() }; });
           if (bad) return say(m, bad);
           sb.disabled = true; say(m, 'جاري الإرسال…', true);
           api({ type: 'rev_respond', year: S.year, q: q, emp: rv.emp, resp: resp }).then(function (r) { if (!r.ok) { sb.disabled = false; return say(m, err(r)); } S.d = r; S.me = r.me; drawEval(); say($('gmsg'), 'انرسل ردك لـ ' + rv.empName + ' ✓', true); }).catch(function () { sb.disabled = false; say(m, 'تعذّر الاتصال.'); });
