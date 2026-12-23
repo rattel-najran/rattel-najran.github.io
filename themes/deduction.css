@@ -15,6 +15,13 @@
   --r-line:rgba(246,241,231,.16); --r-tile:rgba(246,241,231,.24);
 }
 
+html body.ded-site-body,html body .ded-scope,html body .ded-site{
+  --ded-primary:#E8C27A!important;--ded-primary-hover:#F0D394!important;--ded-primary-strong:#E8C27A!important;--ded-on-primary:#24160D!important;
+  --ded-primary-soft:rgba(232,194,122,.14)!important;--ded-primary-ring:rgba(232,194,122,.35)!important;
+  --ded-secondary:#B98A3E!important;--ded-secondary-strong:#E8C27A!important;--ded-on-secondary:#24160D!important;--ded-secondary-soft:rgba(185,138,62,.16)!important;
+  --ded-surface:#4A2F1D!important;--ded-canvas:transparent!important;--ded-ink:#F6F1E7!important;--ded-ink-soft:#CDB89C!important;
+  --ded-radius:22px!important;--ded-radius-sm:16px!important;--ded-shadow:none!important;--ded-shadow-soft:none!important;--ded-border:rgba(246,241,231,.16)!important;
+  --primary:#E8C27A!important;--bs-nav-tabs-link-active-bg:#E8C27A!important}
 html body{background:var(--r-bg)!important;color:var(--r-fg)!important;font-family:"ThS",Tahoma,sans-serif!important;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--r-gold);opacity:.06;
   -webkit-mask:url(https://rattel.qurannajran.org.sa/pattern-tile.png) 0 0/140px repeat;mask:url(https://rattel.qurannajran.org.sa/pattern-tile.png) 0 0/140px repeat}
@@ -37,13 +44,13 @@ html body #header-carousel img{display:block}
 @media (max-width:1360px){#header-carousel{margin:16px 16px 0!important}}
 html,body{overflow-x:hidden}
 
-html body .ded-main-tabs .nav-tabs{border:0!important;background:var(--r-bg2)!important;border-radius:999px!important;padding:6px!important;display:flex!important;width:fit-content!important;margin:0 auto!important;gap:4px;box-shadow:none!important;outline:0!important}
-html body .ded-main-tabs{display:flex;justify-content:center}
-html body .ded-main-tabs .nav-link{border:0!important;border-radius:999px!important;color:var(--r-muted)!important;background:transparent!important;font-weight:700!important;padding:10px 26px!important;font-size:16px!important}
-html body .ded-main-tabs .nav-link.active{background:var(--r-gold)!important;color:var(--r-night)!important;box-shadow:none!important}
+html body .ded-scope .ded-main-tabs .nav-tabs{border:0!important;background:var(--r-bg2)!important;border-radius:999px!important;padding:6px!important;display:flex!important;width:fit-content!important;margin:0 auto!important;gap:4px;box-shadow:none!important;outline:0!important}
+html body .ded-scope .ded-main-tabs{display:flex;justify-content:center}
+html body .ded-scope .ded-main-tabs .nav-link{border:0!important;border-radius:999px!important;color:var(--r-muted)!important;background:transparent!important;font-weight:700!important;padding:10px 26px!important;font-size:16px!important}
+html body .ded-scope .ded-main-tabs .nav-link.active{background:var(--r-gold)!important;color:var(--r-night)!important;box-shadow:none!important}
 
 html body .ded-tab-content,html body .service-box,html body .ded-wizard,html body .ded-wizard-panel,html body #msForm,html body fieldset.fieldset-steps{background:transparent!important;border:0!important;box-shadow:none!important}
-html body .ded-wizard-panel{background:var(--r-bg2)!important;border-radius:32px!important;padding:clamp(18px,3vw,36px)!important;margin-top:8px}
+html body .ded-scope .ded-wizard-panel{background:var(--r-bg2)!important;border-radius:32px!important;padding:clamp(18px,3vw,36px)!important;margin-top:8px}
 html body .ded-wizard-intro h1,html body .ded-wizard-intro h1 strong{font-family:"ThD",serif!important;font-weight:700!important;color:var(--r-fg)!important;font-size:clamp(28px,3.6vw,44px)!important;line-height:1.25!important}
 html body .ded-wizard-intro::after,html body .ded-wizard-intro h1::after,html body .ded-wizard-intro h1 strong::after{display:none!important}
 html body .ded-wizard-intro p{color:var(--r-muted)!important;font-size:16px!important}
