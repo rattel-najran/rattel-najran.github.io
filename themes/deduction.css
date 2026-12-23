@@ -1,0 +1,146 @@
+/* ==========================================================
+   ثيم رتّل — موقع الاستقطاع الدوري (donate.qurannajran.org.sa/Store/Deduction)
+   بنفس روح مواقع رتّل: طين داكن، زليج، ذهبي، أقواس، خط ثمانية
+   يُلصق كاملًا في خانة CSS المخصص. للرجوع: احذفه.
+   ========================================================== */
+@font-face{font-family:"ThS";font-weight:400;font-display:swap;src:url(https://rattel.qurannajran.org.sa/fonts/thmanyahsans-Regular.woff2) format("woff2")}
+@font-face{font-family:"ThS";font-weight:500;font-display:swap;src:url(https://rattel.qurannajran.org.sa/fonts/thmanyahsans-Medium.woff2) format("woff2")}
+@font-face{font-family:"ThS";font-weight:700;font-display:swap;src:url(https://rattel.qurannajran.org.sa/fonts/thmanyahsans-Bold.woff2) format("woff2")}
+@font-face{font-family:"ThD";font-weight:700;font-display:swap;src:url(https://rattel.qurannajran.org.sa/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2")}
+
+:root{
+  --r-night:#24160D; --r-bg:#3A2416; --r-bg2:#4A2F1D; --r-bg3:#563823;
+  --r-fg:#F6F1E7; --r-muted:#CDB89C; --r-gold:#E8C27A; --r-goldD:#B98A3E;
+  --r-line:rgba(246,241,231,.16); --r-tile:rgba(246,241,231,.24);
+}
+
+/* ---------- الأساس ---------- */
+html body{background:var(--r-bg)!important;color:var(--r-fg)!important;font-family:"ThS",Tahoma,sans-serif!important;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--r-gold);opacity:.06;
+  -webkit-mask:url(https://rattel.qurannajran.org.sa/pattern-tile.png) 0 0/140px repeat;mask:url(https://rattel.qurannajran.org.sa/pattern-tile.png) 0 0/140px repeat}
+body h1,body h2,body h3,body h4,body h5,body p,body label,body strong,body span,body a,body li,body small,body input,body button,body select,body textarea{font-family:"ThS",Tahoma,sans-serif!important}
+body .text-muted{color:var(--r-muted)!important}
+.container-fluid.p-0,main.min,.ded-site,.ded-scope,.ded-content-shell{background:transparent!important}
+
+/* ---------- الشريط العلوي ---------- */
+#navDiv,#navbar_top2,nav.navbar{background:rgba(36,22,13,.92)!important;backdrop-filter:blur(8px);border:0!important;box-shadow:none!important}
+nav.navbar{border-bottom:1px solid var(--r-line)!important}
+nav.navbar .store-logo{filter:brightness(0) invert(1) sepia(.25)}
+nav.navbar .nav-link{color:var(--r-muted)!important;font-weight:500!important;font-size:16px!important}
+nav.navbar .nav-link:hover,nav.navbar .nav-link.active{color:var(--r-fg)!important}
+nav.navbar .nav-link.active::after,nav.navbar .nav-link.active::before{background:var(--r-gold)!important;border-color:var(--r-gold)!important}
+#loginStoreContainer .nav-link{border-radius:999px!important;border:1.5px solid var(--r-tile)!important;background:transparent!important;color:var(--r-fg)!important;padding:8px 18px!important;font-weight:700!important}
+#loginStoreContainer .nav-link:last-child{background:var(--r-gold)!important;border-color:var(--r-gold)!important;color:var(--r-night)!important}
+.navbar-toggler{border-color:var(--r-tile)!important;filter:invert(1)}
+
+/* ---------- البانر ---------- */
+#header-carousel{max-width:1320px;margin:22px auto 0!important;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+#header-carousel img{display:block}
+@media (max-width:1360px){#header-carousel{margin:16px 16px 0!important}}
+
+/* ---------- تبويبات: إضافة / سجل ---------- */
+.ded-main-tabs .nav-tabs{border:0!important;background:var(--r-bg2)!important;border-radius:999px!important;padding:6px!important;display:inline-flex!important;gap:4px;box-shadow:none!important}
+.ded-main-tabs{display:flex;justify-content:center}
+.ded-main-tabs .nav-link{border:0!important;border-radius:999px!important;color:var(--r-muted)!important;background:transparent!important;font-weight:700!important;padding:10px 26px!important;font-size:16px!important}
+.ded-main-tabs .nav-link.active{background:var(--r-gold)!important;color:var(--r-night)!important;box-shadow:none!important}
+
+/* ---------- لوحة المعالج ---------- */
+.ded-tab-content,.service-box,.ded-wizard,.ded-wizard-panel,#msForm,fieldset.fieldset-steps{background:transparent!important;border:0!important;box-shadow:none!important}
+.ded-wizard-panel{background:var(--r-bg2)!important;border-radius:32px!important;padding:clamp(18px,3vw,36px)!important;margin-top:8px}
+.ded-wizard-intro h1,.ded-wizard-intro h1 strong{font-family:"ThD",serif!important;font-weight:700!important;color:var(--r-fg)!important;font-size:clamp(28px,3.6vw,44px)!important;line-height:1.25!important}
+.ded-wizard-intro h1::after,.ded-wizard-intro h1 strong::after{display:none!important}
+.ded-wizard-intro p{color:var(--r-muted)!important;font-size:16px!important}
+.fs-title{color:var(--r-gold)!important;font-family:"ThD",serif!important}
+
+/* شريط الخطوات: أقواس بدل الدوائر */
+#progressBar{counter-reset:st}
+#progressBar li{color:var(--r-muted)!important;font-weight:500!important}
+#progressBar li strong{color:inherit!important;font-weight:500!important;font-size:14px!important}
+#progressBar li::before{width:46px!important;height:56px!important;line-height:60px!important;border-radius:999px 999px 6px 6px!important;background:transparent!important;border:1.5px solid var(--r-tile)!important;color:var(--r-muted)!important;box-shadow:none!important;font-family:"ThD",serif!important;font-size:20px!important}
+#progressBar li::after{background:var(--r-line)!important;height:2px!important}
+#progressBar li.active{color:var(--r-fg)!important}
+#progressBar li.active strong{color:var(--r-gold)!important;font-weight:700!important}
+#progressBar li.active::before{background:var(--r-gold)!important;border-color:var(--r-gold)!important;color:var(--r-night)!important}
+#progressBar li.active::after{background:var(--r-gold)!important}
+
+/* رؤوس الأقسام داخل الخطوة */
+.ded-step-section{background:transparent!important;border:0!important;border-top:1px solid var(--r-line)!important;border-radius:0!important;box-shadow:none!important;padding:26px 0 8px!important;margin:0!important}
+.ded-step-section__icon{width:46px!important;height:56px!important;border-radius:999px 999px 6px 6px!important;background:transparent!important;border:1.5px solid var(--r-goldD)!important;color:var(--r-gold)!important;box-shadow:none!important}
+.ded-step-section__icon i{color:var(--r-gold)!important}
+.ded-step-section__title{font-family:"ThD",serif!important;color:var(--r-fg)!important;font-size:clamp(22px,2.4vw,28px)!important}
+.ded-step-section__hint{color:var(--r-muted)!important}
+
+/* ---------- بطاقات المشاريع: أقواس ---------- */
+.projects-carousel-wrapper,.projects-carousel-container,.projects-carousel{background:transparent!important}
+.project-card{background:var(--r-bg)!important;border:1.5px solid var(--r-tile)!important;border-radius:999px 999px 18px 18px!important;box-shadow:none!important;overflow:hidden!important;transition:border-color .2s,transform .2s!important}
+.project-card:hover{border-color:var(--r-gold)!important;transform:translateY(-3px)}
+.project-card.selected{border-color:var(--r-gold)!important;background:var(--r-bg3)!important;box-shadow:0 0 0 3px rgba(232,194,122,.25)!important}
+.project-card .project-image{border-radius:999px 999px 0 0!important;filter:saturate(.85) sepia(.15)}
+.project-card .project-overlay{background:linear-gradient(to top,rgba(36,22,13,.95) 25%,rgba(36,22,13,.1))!important}
+.project-card .project-title{font-family:"ThD",serif!important;color:var(--r-fg)!important;font-weight:700!important}
+.project-card .project-price,.project-card .project-price *{color:var(--r-gold)!important;font-weight:700!important}
+.project-card .project-price img{filter:brightness(0) saturate(100%) invert(84%) sepia(26%) saturate(700%) hue-rotate(350deg)}
+.project-card .project-badge{background:var(--r-gold)!important;color:var(--r-night)!important;border:0!important;box-shadow:none!important}
+.project-description-tooltip{background:var(--r-night)!important;color:var(--r-muted)!important;border:1px solid var(--r-line)!important}
+.carousel-nav-btn{background:transparent!important;border:1.5px solid var(--r-tile)!important;color:var(--r-fg)!important;border-radius:50%!important;box-shadow:none!important}
+.carousel-nav-btn:hover{border-color:var(--r-gold)!important;color:var(--r-gold)!important}
+
+/* ---------- الحقول (DevExtreme) ---------- */
+.dx-widget,.dx-field-item-label-text,.dx-field-item-label,.dx-form .dx-field-item-label-text{color:var(--r-fg)!important;font-family:"ThS",Tahoma,sans-serif!important}
+.dx-field-item-required-mark{color:var(--r-gold)!important}
+.dx-texteditor.dx-editor-outlined,.dx-texteditor.dx-editor-filled,.dx-texteditor{background:rgba(246,241,231,.06)!important;border:1.5px solid var(--r-tile)!important;border-radius:16px!important;box-shadow:none!important;min-height:50px}
+.dx-texteditor.dx-state-focused,.dx-texteditor.dx-state-hover{border-color:var(--r-gold)!important}
+.dx-texteditor-input{color:var(--r-fg)!important;font-size:16px!important;font-family:"ThS",Tahoma,sans-serif!important;min-height:46px}
+.dx-placeholder::before{color:rgba(246,241,231,.45)!important}
+.dx-dropdowneditor-icon,.dx-dropdowneditor-button .dx-button-content{background:transparent!important;color:var(--r-gold)!important}
+.dx-texteditor-buttons-container .dx-button{background:transparent!important;border:0!important}
+.dx-overlay-content.dx-popup-normal,.dx-dropdowneditor-overlay .dx-overlay-content,.dx-list,.dx-calendar{background:var(--r-bg2)!important;color:var(--r-fg)!important;border:1px solid var(--r-line)!important;border-radius:18px!important}
+.dx-list-item{color:var(--r-fg)!important;border-color:var(--r-line)!important}
+.dx-list-item.dx-state-hover,.dx-list-item.dx-state-focused,.dx-list-item-selected{background:rgba(232,194,122,.18)!important;color:var(--r-fg)!important}
+.dx-calendar-cell{color:var(--r-fg)!important}
+.dx-calendar-cell.dx-calendar-selected-date span,.dx-calendar-cell.dx-calendar-selected-date.dx-calendar-today span{background:var(--r-gold)!important;color:var(--r-night)!important;box-shadow:none!important}
+.dx-calendar-navigator .dx-button,.dx-calendar-navigator .dx-button-content{background:transparent!important;color:var(--r-fg)!important;border-color:var(--r-line)!important}
+.dx-radiobutton-icon::before{border-color:var(--r-tile)!important;background:transparent!important}
+.dx-radiobutton-checked .dx-radiobutton-icon-dot{background:var(--r-gold)!important}
+.dx-checkbox-icon{background:transparent!important;border-color:var(--r-tile)!important;border-radius:6px!important}
+.dx-checkbox-checked .dx-checkbox-icon{background:var(--r-gold)!important;border-color:var(--r-gold)!important;color:var(--r-night)!important}
+.dx-invalid-message>.dx-overlay-content{background:#7A2E2A!important;color:#fff!important;border-radius:10px!important}
+
+/* حقول عادية (بيانات المستخدم والدفع) */
+#msForm input[type=text],#msForm input[type=email],#msForm input[type=tel],#msForm input[type=number],#msForm input[type=password],#msForm select,#msForm textarea,.form-control,.form-select{
+  background:rgba(246,241,231,.06)!important;border:1.5px solid var(--r-tile)!important;border-radius:16px!important;color:var(--r-fg)!important;min-height:50px;font-size:16px!important;box-shadow:none!important}
+.form-control:focus,.form-select:focus,#msForm input:focus{border-color:var(--r-gold)!important;outline:0!important}
+.form-control::placeholder{color:rgba(246,241,231,.45)!important}
+
+/* ---------- الأزرار ---------- */
+.action-button,#msForm .action-button,.btn-primary,.btn.bgc-primary,input.next,input.previous,.ded-step-actions .btn{
+  background:var(--r-gold)!important;border:0!important;color:var(--r-night)!important;border-radius:999px!important;min-height:52px;padding:0 34px!important;font-weight:700!important;font-size:17px!important;box-shadow:none!important;transition:transform .15s!important}
+.action-button:hover,.btn-primary:hover{transform:translateY(-2px);background:#F0D394!important}
+input.previous,.action-button-previous,.btn-secondary,.btn-light{background:transparent!important;color:var(--r-fg)!important;border:1.5px solid var(--r-tile)!important}
+.ded-step-actions{border-top:1px solid var(--r-line)!important;padding-top:22px!important;background:transparent!important}
+
+/* ---------- سجل الاستقطاعات والجداول ---------- */
+table,.table{color:var(--r-fg)!important;--bs-table-bg:transparent!important;--bs-table-color:var(--r-fg)!important;border-color:var(--r-line)!important}
+.table thead th{color:var(--r-muted)!important;font-weight:500!important;border-bottom:1.5px solid var(--r-fg)!important}
+.table td{border-color:var(--r-line)!important}
+.dx-datagrid,.dx-datagrid-headers,.dx-datagrid-rowsview,.dx-datagrid .dx-row{background:transparent!important;color:var(--r-fg)!important;border-color:var(--r-line)!important}
+
+/* ---------- النوافذ المنبثقة ---------- */
+.modal-content,.swal2-popup,.sweet-alert{background:var(--r-bg2)!important;color:var(--r-fg)!important;border:1px solid var(--r-line)!important;border-radius:26px!important}
+.modal-header,.modal-footer{border-color:var(--r-line)!important}
+.btn-close{filter:invert(1)}
+.swal2-title,.swal2-html-container,.sweet-alert h2,.sweet-alert p{color:var(--r-fg)!important}
+.swal2-confirm,.sweet-alert button.confirm{background:var(--r-gold)!important;color:var(--r-night)!important;border-radius:999px!important}
+
+/* ---------- التذييل ---------- */
+footer,footer .footer,.bgc-primary.footer{background:var(--r-night)!important;color:var(--r-muted)!important;border-top:1px solid var(--r-line)!important}
+footer h4{font-family:"ThD",serif!important;color:var(--r-gold)!important}
+footer p,footer a,footer i{color:var(--r-muted)!important}
+footer a:hover{color:var(--r-fg)!important}
+footer .fa-stop{color:var(--r-gold)!important;font-size:8px;vertical-align:2px}
+
+/* ---------- عام ---------- */
+a{color:var(--r-gold)}
+::selection{background:var(--r-gold);color:var(--r-night)}
+*:focus-visible{outline:3px solid var(--r-gold)!important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
