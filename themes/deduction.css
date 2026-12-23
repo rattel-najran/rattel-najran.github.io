@@ -106,9 +106,9 @@ html body .dx-checkbox-icon{background:transparent!important;border-color:var(--
 html body .dx-checkbox-checked .dx-checkbox-icon{background:var(--r-gold)!important;border-color:var(--r-gold)!important;color:var(--r-night)!important}
 html body .dx-invalid-message>.dx-overlay-content{background:#7A2E2A!important;color:#fff!important;border-radius:10px!important}
 
-html body #msForm input[type=text],html body #msForm input[type=email],html body #msForm input[type=tel],html body #msForm input[type=number],html body #msForm input[type=password],html body #msForm select,html body #msForm textarea,html body .form-control,html body .form-select{
+html body #msForm input[type=text]:not(.dx-texteditor-input),html body #msForm input[type=email]:not(.dx-texteditor-input),html body #msForm input[type=tel]:not(.dx-texteditor-input),html body #msForm input[type=number]:not(.dx-texteditor-input),html body #msForm input[type=password]:not(.dx-texteditor-input),html body #msForm select,html body #msForm textarea,html body .form-control,html body .form-select{
   background:rgba(246,241,231,.06)!important;border:1.5px solid var(--r-tile)!important;border-radius:16px!important;color:var(--r-fg)!important;min-height:50px;font-size:16px!important;box-shadow:none!important}
-html body .form-control:focus,html body .form-select:focus,html body #msForm input:focus{border-color:var(--r-gold)!important;outline:0!important}
+html body .form-control:focus,html body .form-select:focus,html body #msForm input:not(.dx-texteditor-input):focus{border-color:var(--r-gold)!important;outline:0!important}
 html body .form-control::placeholder{color:rgba(246,241,231,.45)!important}
 
 html body .action-button,html body #msForm .action-button,html body .btn-primary,html body .btn.bgc-primary,html body input.next,html body input.previous,html body .ded-step-actions .btn{
@@ -138,3 +138,13 @@ html body a{color:var(--r-gold)}
 ::selection{background:var(--r-gold);color:var(--r-night)}
 *:focus-visible{outline:3px solid var(--r-gold)!important;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html body .dx-texteditor-input,html body .dx-texteditor-input-container,html body .dx-texteditor-container{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html body .dx-texteditor.dx-invalid{border-color:#E0806F!important}
+html body .dx-numberbox-spin-button .dx-button-content,html body .dx-numberbox-spin-up-icon,html body .dx-numberbox-spin-down-icon{background:transparent!important;color:#E8C27A!important}
+html body .dx-button-mode-contained,html body .dx-button-normal{background:transparent!important;border-color:transparent!important;color:#E8C27A!important}
+html body .dx-icon{color:#E8C27A!important}
+html body .projects-carousel{scrollbar-color:#B98A3E transparent;scrollbar-width:thin}
+html body .projects-carousel::-webkit-scrollbar{height:6px;background:transparent}
+html body .projects-carousel::-webkit-scrollbar-thumb{background:#B98A3E;border-radius:3px}
+html body .projects-carousel::-webkit-scrollbar-track{background:transparent}
