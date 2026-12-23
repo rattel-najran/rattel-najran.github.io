@@ -37,10 +37,10 @@ html body #loginStoreContainer .nav-link i{color:inherit!important}
 html body .navbar-toggler{border-color:rgba(221,183,108,.5)!important;filter:invert(1) sepia(1) saturate(.6)}
 html body .navbar-collapse{background:transparent!important}
 
-html body .ded-site>.row>.col-lg-12.p-0:first-child>section{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 15% 40%,#6E4A1F 0%,#3B2814 55%,#2A1C0E 100%)!important;padding:26px 16px 86px!important}
-html body .ded-site>.row>.col-lg-12.p-0:first-child>section::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;pointer-events:none;
+html body .ded-site section:has(#header-carousel){position:relative;overflow:hidden;background:radial-gradient(120% 90% at 15% 40%,#6E4A1F 0%,#3B2814 55%,#2A1C0E 100%)!important;padding:26px 16px 86px!important}
+html body .ded-site section:has(#header-carousel)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V40C240 0 480 0 720 30S1200 70 1440 30V70Z' fill='%23FBF8F2'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-html body .ded-site>.row>.col-lg-12.p-0:first-child>section::before{content:"";position:absolute;width:620px;height:620px;left:-140px;top:-160px;opacity:.5;pointer-events:none;animation:rtlSpin 90s linear infinite;
+html body .ded-site section:has(#header-carousel)::before{content:"";position:absolute;width:620px;height:620px;left:-140px;top:-160px;opacity:.5;pointer-events:none;animation:rtlSpin 90s linear infinite;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23C49958' stroke-width='1.2'%3E%3Crect x='80' y='80' width='240' height='240'/%3E%3Crect x='80' y='80' width='240' height='240' transform='rotate(45 200 200)'/%3E%3Ccircle cx='200' cy='200' r='190' stroke-dasharray='2 6'/%3E%3Ccircle cx='200' cy='200' r='170'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes rtlSpin{to{transform:rotate(360deg)}}
 html body #header-carousel{position:relative;z-index:1;max-width:1280px;margin:0 auto!important;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);border:1px solid #DDB76C}
