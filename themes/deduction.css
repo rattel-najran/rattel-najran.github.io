@@ -148,3 +148,7 @@ html body .projects-carousel{scrollbar-color:#B98A3E transparent;scrollbar-width
 html body .projects-carousel::-webkit-scrollbar{height:6px;background:transparent}
 html body .projects-carousel::-webkit-scrollbar-thumb{background:#B98A3E;border-radius:3px}
 html body .projects-carousel::-webkit-scrollbar-track{background:transparent}
+html body footer address,html body footer address *,html body footer span,html body footer .text-white{color:#CDB89C!important}
+html body .copyright,html body .copyright.bgc-primary{background:#1C1109!important;border-top:1px solid rgba(246,241,231,.12)!important;color:#CDB89C!important}
+html body .copyright *{color:#CDB89C!important}
+html body .copyright img{filter:brightness(0) invert(.8) sepia(.3)}
