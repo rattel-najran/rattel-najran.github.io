@@ -152,3 +152,5 @@ html body footer address,html body footer address *,html body footer span,html b
 html body .copyright,html body .copyright.bgc-primary{background:#1C1109!important;border-top:1px solid rgba(246,241,231,.12)!important;color:#CDB89C!important}
 html body .copyright *{color:#CDB89C!important}
 html body .copyright img{filter:brightness(0) invert(.8) sepia(.3)}
+html body footer a,html body footer a.alink-color,html body footer a *,html body footer .alink-color{color:#CDB89C!important}
+html body footer a:hover,html body footer a.alink-color:hover{color:#E8C27A!important}
