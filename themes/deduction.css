@@ -85,7 +85,7 @@ html body .project-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px 
 html body .project-card.selected{border:2px solid #6E4A1F!important;box-shadow:0 22px 44px rgba(59,40,20,.14)!important}
 html body .project-card .project-overlay{background:linear-gradient(to top,rgba(42,28,14,.96) 0%,rgba(42,28,14,.85) 38%,rgba(42,28,14,0) 72%)!important;opacity:1!important}
 html body .project-card .project-content{z-index:2;position:relative}
-html body .project-card .project-title{font-family:"ThD",serif!important;color:#FBF8F2!important;font-weight:700!important}
+html body .project-card .project-title{font-family:"ThD",serif!important;color:#FBF8F2!important;font-weight:700!important;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 html body .project-card .project-price,html body .project-card .project-price *{color:#F0D08A!important;font-weight:700!important}
 html body .project-card .project-badge{background:linear-gradient(135deg,#DDB76C 0%,#F0D08A 50%,#C49958 100%)!important;color:#2A1C0E!important;border:0!important;box-shadow:none!important}
 html body .project-description-tooltip{background:#3B2814!important;color:#F3EADB!important;border:0!important;border-radius:12px!important}
